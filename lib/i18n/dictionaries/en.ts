@@ -77,10 +77,10 @@ const en = {
   gallery: {
     heading: 'Photography',
     albums: 'Albums',
-    moments: 'Individual photos',
+    moments: 'Moments',
     momentAlt: 'Moment',
     noAlbums: 'No albums yet.',
-    noMoments: 'No individual photos yet.',
+    noMoments: 'No moments yet.',
     back: 'Back to gallery',
     photos: (count: number) => `${count} ${count === 1 ? 'photo' : 'photos'}`,
   },
