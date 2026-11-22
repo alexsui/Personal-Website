@@ -6,25 +6,29 @@ import Link from 'next/link';
 import AuthGate from '@/components/admin/AuthGate';
 import MomentUploader from '@/components/admin/MomentUploader';
 import DeletablePhoto from '@/components/admin/DeletablePhoto';
+import type { Locale } from '@/lib/i18n/config';
 
 type Collection = {
   slug: string;
   title: string;
-  date: string;
-  endDate?: string;
+  dateTime: string;
   dateFormatted: string;
   location: string;
   description: string;
   coverUrl: string;
-  photoCount: number;
+  photoCountLabel: string;
+  /** Admin-only translation status; null when current. */
+  adminNotice: string | null;
 };
 
 type Props = {
+  locale: Locale;
   collections: Collection[];
   moments: Array<{ id: string; url: string; storagePath: string }>;
+  labels: { albums: string; moments: string; momentAlt: string; noAlbums: string; noMoments: string };
 };
 
-export default function GalleryTabs({ collections, moments }: Props) {
+export default function GalleryTabs({ locale, collections, moments, labels }: Props) {
   const [tab, setTab] = useState<'stories' | 'moments'>('stories');
 
   return (
@@ -40,7 +44,7 @@ export default function GalleryTabs({ collections, moments }: Props) {
               : 'text-ink-muted hover:text-ink dark:hover:text-ink-dark'
           }`}
         >
-          Albums
+          {labels.albums}
         </button>
         <span className="w-1 h-1 rounded-full bg-ink-muted" />
         <button
@@ -52,7 +56,7 @@ export default function GalleryTabs({ collections, moments }: Props) {
               : 'text-ink-muted hover:text-ink dark:hover:text-ink-dark'
           }`}
         >
-          Individual photos
+          {labels.moments}
         </button>
       </div>
 
@@ -64,7 +68,7 @@ export default function GalleryTabs({ collections, moments }: Props) {
               {collections.map((collection) => (
                 <Link
                   key={collection.slug}
-                  href={`/projects/${collection.slug}`}
+                  href={`/${locale}/projects/${collection.slug}`}
                   className="group block py-10 first:pt-0 last:pb-0"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-6 items-start">
@@ -84,16 +88,21 @@ export default function GalleryTabs({ collections, moments }: Props) {
                       <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-label text-ink-muted mb-3">
                         <span>{collection.location}</span>
                         <span className="w-1 h-1 rounded-full bg-ink-muted" />
-                        <time>
+                        <time dateTime={collection.dateTime}>
                           {collection.dateFormatted}
                         </time>
                         <span className="w-1 h-1 rounded-full bg-ink-muted" />
-                        <span>{collection.photoCount} photos</span>
+                        <span>{collection.photoCountLabel}</span>
                       </div>
                       {collection.description && (
                         <p className="text-sm text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
                           {collection.description}
                         </p>
+                      )}
+                      {collection.adminNotice && (
+                        <AuthGate>
+                          <p lang="en" role="note" className="mt-2 text-xs text-amber-700 dark:text-amber-400">{collection.adminNotice}</p>
+                        </AuthGate>
                       )}
                     </div>
                   </div>
@@ -101,7 +110,7 @@ export default function GalleryTabs({ collections, moments }: Props) {
               ))}
             </div>
           ) : (
-            <p className="text-ink-muted py-10">No albums yet.</p>
+            <p className="text-ink-muted py-10">{labels.noAlbums}</p>
           )}
         </>
       )}
@@ -120,19 +129,19 @@ export default function GalleryTabs({ collections, moments }: Props) {
                     id={moment.id}
                     url={moment.url}
                     storagePath={moment.storagePath}
-                    alt="Moment"
+                    alt={labels.momentAlt}
                   />
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-ink-muted py-10">No individual photos yet.</p>
+            <p className="text-ink-muted py-10">{labels.noMoments}</p>
           )}
 
           {/* Moment uploader for authenticated users */}
           <AuthGate>
             <div className="mt-12 pt-10 border-t border-border dark:border-border-dark">
-              <h3 className="text-sm font-medium uppercase tracking-[0.12em] text-ink-muted mb-4">Upload Moments</h3>
+              <h3 lang="en" className="text-sm font-medium uppercase tracking-[0.12em] text-ink-muted mb-4">Upload Moments</h3>
               <MomentUploader />
             </div>
           </AuthGate>

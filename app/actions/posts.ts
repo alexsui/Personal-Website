@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revalidateLocalized } from '@/lib/i18n/revalidate';
 import { requireAuth } from '@/lib/auth';
 import { createPost, updatePost, deletePost } from '@/lib/db/posts';
 import { generateSlug } from '@/lib/slug';
@@ -25,9 +26,9 @@ export async function createPostAction(formData: {
     cover_url: formData.cover_url ?? null,
     draft: true,
   });
-  revalidatePath('/blog');
+  revalidateLocalized('/blog');
   revalidatePath('/sitemap.xml');
-  revalidatePath('/');
+  revalidateLocalized('/');
   return post;
 }
 
@@ -49,27 +50,27 @@ export async function updatePostAction(
     updates.tags = updates.tags.map((t) => t.toLowerCase());
   }
   const post = await updatePost(id, updates);
-  revalidatePath('/blog');
+  revalidateLocalized('/blog');
   revalidatePath('/sitemap.xml');
-  revalidatePath(`/blog/${post.slug}`);
-  revalidatePath('/');
+  revalidateLocalized(`/blog/${post.slug}`);
+  revalidateLocalized('/');
   return post;
 }
 
 export async function deletePostAction(id: string, slug: string) {
   await requireAuth();
   await deletePost(id);
-  revalidatePath('/blog');
+  revalidateLocalized('/blog');
   revalidatePath('/sitemap.xml');
-  revalidatePath(`/blog/${slug}`);
-  revalidatePath('/');
+  revalidateLocalized(`/blog/${slug}`);
+  revalidateLocalized('/');
 }
 
 export async function toggleDraftAction(id: string, slug: string, draft: boolean) {
   await requireAuth();
   await updatePost(id, { draft });
-  revalidatePath('/blog');
+  revalidateLocalized('/blog');
   revalidatePath('/sitemap.xml');
-  revalidatePath(`/blog/${slug}`);
-  revalidatePath('/');
+  revalidateLocalized(`/blog/${slug}`);
+  revalidateLocalized('/');
 }

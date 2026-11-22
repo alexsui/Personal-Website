@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revalidateLocalized } from '@/lib/i18n/revalidate';
 import { requireAuth } from '@/lib/auth';
 import { createCollection, updateCollection, deleteCollection } from '@/lib/db/collections';
 import { getPhotosByCollection } from '@/lib/db/photos';
@@ -24,9 +25,9 @@ export async function createCollectionAction(formData: {
     location: formData.location,
     description: formData.description,
   });
-  revalidatePath('/projects');
+  revalidateLocalized('/projects');
   revalidatePath('/sitemap.xml');
-  revalidatePath('/');
+  revalidateLocalized('/');
   return collection;
 }
 
@@ -44,10 +45,10 @@ export async function updateCollectionAction(
 ) {
   await requireAuth();
   const collection = await updateCollection(id, updates);
-  revalidatePath('/projects');
+  revalidateLocalized('/projects');
   revalidatePath('/sitemap.xml');
-  revalidatePath(`/projects/${collection.slug}`);
-  revalidatePath('/');
+  revalidateLocalized(`/projects/${collection.slug}`);
+  revalidateLocalized('/');
   return collection;
 }
 
@@ -58,8 +59,8 @@ export async function deleteCollectionAction(id: string, slug: string) {
     await deleteFile('gallery', photo.storage_path);
   }
   await deleteCollection(id);
-  revalidatePath('/projects');
+  revalidateLocalized('/projects');
   revalidatePath('/sitemap.xml');
-  revalidatePath(`/projects/${slug}`);
-  revalidatePath('/');
+  revalidateLocalized(`/projects/${slug}`);
+  revalidateLocalized('/');
 }

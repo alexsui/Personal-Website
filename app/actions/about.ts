@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateLocalized } from '@/lib/i18n/revalidate';
 import { requireAuth } from '@/lib/auth';
 import { createAboutSection, updateAboutSection, deleteAboutSection } from '@/lib/db/about';
 import { AboutSectionType } from '@/lib/db/types';
@@ -23,7 +23,7 @@ export async function createAboutSectionAction(section: {
     date_end: section.date_end ?? null,
     url: section.url ?? null,
   });
-  revalidatePath('/about');
+  revalidateLocalized('/about');
   return created;
 }
 
@@ -41,12 +41,12 @@ export async function updateAboutSectionAction(
 ) {
   await requireAuth();
   const section = await updateAboutSection(id, updates);
-  revalidatePath('/about');
+  revalidateLocalized('/about');
   return section;
 }
 
 export async function deleteAboutSectionAction(id: string) {
   await requireAuth();
   await deleteAboutSection(id);
-  revalidatePath('/about');
+  revalidateLocalized('/about');
 }

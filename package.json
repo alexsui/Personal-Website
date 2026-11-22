@@ -10,7 +10,10 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx --max-warnings=0",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "node --experimental-strip-types --no-warnings --test tests/i18n/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "i18n": "node --env-file-if-exists=.env.local --experimental-strip-types --no-warnings scripts/i18n.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",

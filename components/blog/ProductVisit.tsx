@@ -2,12 +2,35 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import type { Locale } from '@/lib/i18n/config';
 import styles from './ProductVisit.module.css';
 
-const products = [
-  { name: '商品 - 明信片A', alt: '午睡的貓', image: '/images/gallery/alishan/DSCF0774.JPG' },
-  { name: '商品 - 明信片B', alt: '山間列車', image: '/images/gallery/alishan/DSCF0672.JPG' },
-];
+const images = ['/images/gallery/alishan/DSCF0774.JPG', '/images/gallery/alishan/DSCF0672.JPG'];
+
+const copy = {
+  zh: {
+    products: [{ name: '商品 - 明信片A', alt: '午睡的貓' }, { name: '商品 - 明信片B', alt: '山間列車' }],
+    back: '返回列表',
+    list: '推薦列表',
+    open: (name: string) => '點開' + name,
+    status: ['推薦列表。', '商品 A 詳情。', '返回原列表。'],
+    log: (shown: React.ReactNode) => <>列表打分 1 次 <span aria-hidden="true">·</span> 商品 A 曝光 {shown} 次</>,
+    pause: '暫停',
+    resume: '繼續播放',
+    play: '播放示意',
+  },
+  en: {
+    products: [{ name: 'Product: Postcard A', alt: 'A cat napping' }, { name: 'Product: Postcard B', alt: 'A mountain train' }],
+    back: 'Back to list',
+    list: 'Recommendations',
+    open: (name: string) => 'Open ' + name,
+    status: ['Recommendation list.', 'Product A details.', 'Back to the original list.'],
+    log: (shown: React.ReactNode) => <>List scored 1 time <span aria-hidden="true">·</span> Product A shown {shown}×</>,
+    pause: 'Pause',
+    resume: 'Continue',
+    play: 'Play demo',
+  },
+} satisfies Record<Locale, unknown>;
 
 export type VisitStep = 0 | 1 | 2;
 const stepDuration = [2200, 2900, 0] as const;
@@ -22,12 +45,13 @@ function PlaybackCursor({ duration }: { duration: number }) {
   );
 }
 
-function ProductPhoto({ index }: { index: number }) {
-  const product = products[index];
-  return <Image src={product.image} alt={product.alt} fill sizes="(max-width: 700px) 70vw, 380px" />;
+function ProductPhoto({ index, alt }: { index: number; alt: string }) {
+  return <Image src={images[index]} alt={alt} fill sizes="(max-width: 700px) 70vw, 380px" />;
 }
 
-export default function ProductVisit({ step, onStep }: { step: VisitStep; onStep: (step: VisitStep) => void }) {
+export default function ProductVisit({ step, onStep, locale }: { step: VisitStep; onStep: (step: VisitStep) => void; locale: Locale }) {
+  const text = copy[locale];
+  const products = text.products;
   const [playing, setPlaying] = useState(false);
   const action = useRef<HTMLButtonElement>(null);
   const playback = useRef<HTMLButtonElement>(null);
@@ -74,14 +98,14 @@ export default function ProductVisit({ step, onStep }: { step: VisitStep; onStep
           <div className={styles.navigation}>
             {isDetail ? (
               <button ref={action} type="button" className={styles.back} onClick={advance}>
-                <span aria-hidden="true" />返回列表
+                <span aria-hidden="true" />{text.back}
                 {playing && <PlaybackCursor duration={stepDuration[step]} />}
               </button>
-            ) : <span>推薦列表</span>}
+            ) : <span>{text.list}</span>}
           </div>
           {isDetail ? (
             <div className={styles.detail}>
-              <div className={styles.hero}><ProductPhoto index={0} /></div>
+              <div className={styles.hero}><ProductPhoto index={0} alt={products[0].alt} /></div>
               <strong>{products[0].name}</strong>
             </div>
           ) : (
@@ -89,13 +113,13 @@ export default function ProductVisit({ step, onStep }: { step: VisitStep; onStep
               {products.map((product, index) => {
                 const content = (
                   <>
-                    <span className={styles.thumb}><ProductPhoto index={index} /></span>
+                    <span className={styles.thumb}><ProductPhoto index={index} alt={product.alt} /></span>
                     <strong className={styles.itemText}>{product.name}</strong>
                   </>
                 );
                 return index === 0 && step === 0 ? (
                   <button key={product.name} type="button" ref={action} className={styles.productLink}
-                    aria-label={'點開' + product.name} onClick={advance}>
+                    aria-label={text.open(product.name)} onClick={advance}>
                     {content}
                     {playing && <PlaybackCursor duration={stepDuration[step]} />}
                   </button>
@@ -107,11 +131,11 @@ export default function ProductVisit({ step, onStep }: { step: VisitStep; onStep
       </div>
       <div className={styles.log}>
         <div role="status" aria-atomic="true">
-          <span className="sr-only">{['推薦列表。', '商品 A 詳情。', '返回原列表。'][step]}</span>
-          列表打分 1 次 <span aria-hidden="true">·</span> 商品 A 曝光 {step === 2 ? <strong>2</strong> : '1'} 次
+          <span className="sr-only">{text.status[step]}</span>
+          {text.log(step === 2 ? <strong>2</strong> : '1')}
         </div>
         <button ref={playback} type="button" onClick={togglePlayback}>
-          {playing ? '暫停' : isDetail ? '繼續播放' : '播放示意'}
+          {playing ? text.pause : isDetail ? text.resume : text.play}
         </button>
       </div>
     </div>

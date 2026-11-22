@@ -1,0 +1,34 @@
+{
+  "bfcb1cbc-6003-4717-9c75-b10f1cd634be": {
+    "sourceLocale": "en",
+    "sourceHash": "e13160c0ca7b70f2",
+    "status": "published",
+    "title": "阿里山",
+    "location": "台灣嘉義",
+    "description": "在阿里山雲霧繚繞的步道與古老森林間度過的幾天。"
+  },
+  "23960842-bc17-4d63-9f30-93aafadd15ec": {
+    "sourceLocale": "en",
+    "sourceHash": "59171d43b9f86dfb",
+    "status": "published",
+    "title": "淡水",
+    "location": "台灣新北市",
+    "description": "淡水河畔的船隻、河岸街道，以及不斷變化的光線。"
+  },
+  "df80c1b3-39a9-4800-8394-1406212b5532": {
+    "sourceLocale": "en",
+    "sourceHash": "48177a310b6a4286",
+    "status": "published",
+    "title": "峴港",
+    "location": "越南",
+    "description": "在峴港一帶的幾天，從海灘、古城到周邊的鄉間。"
+  },
+  "caa43de8-9af8-4964-b274-a8a2d9224dba": {
+    "sourceLocale": "en",
+    "sourceHash": "7e1419a9a9845b09",
+    "status": "published",
+    "title": "沖繩",
+    "location": "日本沖繩",
+    "description": "在沖繩海邊度過的幾天。"
+  }
+}

@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revalidateLocalized } from '@/lib/i18n/revalidate';
 import { requireAuth } from '@/lib/auth';
 import { createPhoto, deletePhoto, reorderPhotos } from '@/lib/db/photos';
 import { deleteFile } from '@/lib/storage';
@@ -19,8 +20,8 @@ export async function createPhotoAction(photo: {
     alt: null,
     sort_order: photo.sort_order,
   });
-  revalidatePath('/projects');
-  revalidatePath('/');
+  revalidateLocalized('/projects');
+  revalidateLocalized('/');
   return newPhoto;
 }
 
@@ -33,9 +34,9 @@ export async function deletePhotoAction(
   await deleteFile('gallery', storagePath);
   const deletedCoverPhoto = await deletePhoto(id);
   if (deletedCoverPhoto) revalidatePath('/sitemap.xml');
-  revalidatePath('/projects');
-  if (collectionSlug) revalidatePath(`/projects/${collectionSlug}`);
-  revalidatePath('/');
+  revalidateLocalized('/projects');
+  if (collectionSlug) revalidateLocalized(`/projects/${collectionSlug}`);
+  revalidateLocalized('/');
 }
 
 export async function reorderPhotosAction(
@@ -44,5 +45,5 @@ export async function reorderPhotosAction(
 ) {
   await requireAuth();
   await reorderPhotos(updates);
-  if (collectionSlug) revalidatePath(`/projects/${collectionSlug}`);
+  if (collectionSlug) revalidateLocalized(`/projects/${collectionSlug}`);
 }

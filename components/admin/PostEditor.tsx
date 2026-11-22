@@ -11,17 +11,22 @@ import {
 } from '@/app/actions/posts';
 import { renderMarkdown } from '@/app/actions/markdown';
 import { DbPost } from '@/lib/db/types';
-import { getPostLanguage } from '@/lib/post-language';
 import PostBody from '@/components/blog/PostBody';
+import { DEFAULT_SOURCE_LOCALE, type Locale } from '@/lib/i18n/config';
+import { newRecordPath } from '@/lib/i18n/paths';
+import { useLocale } from '@/lib/i18n/use-locale';
 
 type Props = {
   post?: DbPost;
+  /** Language the source text is written in; translations live in content/i18n. */
+  sourceLocale?: Locale;
   onClose: () => void;
 };
 
-export default function PostEditor({ post, onClose }: Props) {
+export default function PostEditor({ post, sourceLocale = DEFAULT_SOURCE_LOCALE.post, onClose }: Props) {
   const isNew = !post;
   const router = useRouter();
+  const locale = useLocale();
   const [title, setTitle] = useState(post?.title ?? '');
   const [slug, setSlug] = useState(post?.slug ?? '');
   const [date, setDate] = useState(
@@ -66,7 +71,7 @@ export default function PostEditor({ post, onClose }: Props) {
           tags: tagList,
         });
         onClose();
-        router.push(`/blog/${created.slug}`);
+        router.push(newRecordPath('post', created.slug));
       } else {
         await updatePostAction(post.id, {
           title,
@@ -88,7 +93,7 @@ export default function PostEditor({ post, onClose }: Props) {
   async function handleDelete() {
     if (!post || !confirm('Delete this post? This cannot be undone.')) return;
     await deletePostAction(post.id, post.slug);
-    router.push('/blog');
+    router.push(`/${locale}/blog`);
   }
 
   async function handleToggleDraft() {
@@ -213,7 +218,7 @@ export default function PostEditor({ post, onClose }: Props) {
             style={{ minHeight: '400px' }}
           >
             {content && previewHtml
-              ? <PostBody html={previewHtml} language={getPostLanguage(content).code} preview />
+              ? <PostBody html={previewHtml} locale={sourceLocale} preview />
               : <p className="text-ink-muted">Nothing to preview</p>}
           </div>
         )}

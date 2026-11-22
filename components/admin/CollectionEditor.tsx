@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { generateSlug } from '@/lib/slug';
 import { createCollectionAction, updateCollectionAction, deleteCollectionAction } from '@/app/actions/collections';
 import { DbCollection } from '@/lib/db/types';
+import { newRecordPath } from '@/lib/i18n/paths';
+import { useLocale } from '@/lib/i18n/use-locale';
 
 type Props = {
   collection?: DbCollection;
@@ -14,6 +16,7 @@ type Props = {
 export default function CollectionEditor({ collection, onClose }: Props) {
   const isNew = !collection;
   const router = useRouter();
+  const locale = useLocale();
   const [title, setTitle] = useState(collection?.title ?? '');
   const [location, setLocation] = useState(collection?.location ?? '');
   const [date, setDate] = useState(collection?.date ?? new Date().toISOString().split('T')[0]);
@@ -29,7 +32,7 @@ export default function CollectionEditor({ collection, onClose }: Props) {
       if (isNew) {
         const created = await createCollectionAction({ title, date, end_date: endDate || undefined, location, description });
         onClose();
-        router.push(`/projects/${created.slug}`);
+        router.push(newRecordPath('collection', created.slug));
       } else {
         await updateCollectionAction(collection.id, { title, date, end_date: endDate || null, location, description });
         onClose();
@@ -45,7 +48,7 @@ export default function CollectionEditor({ collection, onClose }: Props) {
   async function handleDelete() {
     if (!collection || !confirm('Delete this collection and all its photos? This cannot be undone.')) return;
     await deleteCollectionAction(collection.id, collection.slug);
-    router.push('/projects');
+    router.push(`/${locale}/projects`);
   }
 
   return (

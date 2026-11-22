@@ -27,7 +27,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "app",
@@ -35,7 +36,8 @@
     "lib",
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "proxy.ts"
   ],
   "exclude": [
     "node_modules"

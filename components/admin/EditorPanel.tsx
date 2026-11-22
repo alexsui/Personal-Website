@@ -60,9 +60,14 @@ export default function EditorPanel({ open, onClose, title, children }: Props) {
 
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border dark:border-border-dark shrink-0">
-          <h2 className="font-display text-lg font-medium text-ink dark:text-ink-dark">
-            {title}
-          </h2>
+          <div lang="en">
+            <h2 className="font-display text-lg font-medium text-ink dark:text-ink-dark">
+              {title}
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Edits the original-language source. Its translation stays hidden until refreshed in content/i18n.
+            </p>
+          </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setWidth(width >= 85 ? 50 : 90)}

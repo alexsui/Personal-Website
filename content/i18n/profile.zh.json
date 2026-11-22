@@ -1,0 +1,25 @@
+{
+  "sourceLocale": "en",
+  "sourceHash": "be45b426e717b94b",
+  "status": "published",
+  "bio": "我的背景是推薦系統研究，後來投入法律研究與文件審查的 AI Agent 開發。現在是 momo 的機器學習工程師，負責候選召回與廣告排序。\n\n我會在這裡寫下正在做的事、正在學的東西，以及還在想的問題。\n\n工作之外，我喜歡拍風景、街頭和人。",
+  "ctaLabel": "關於我",
+  "highlights": [
+    {
+      "text": "在 momo 開發新的推薦排序策略，線上 A/B 測試顯示 CTR 相對提升 6.75%。",
+      "label": "momo"
+    },
+    {
+      "text": "在 Tenfold AI 打造正式上線的法律研究與文件審查 AI Agent，協助公司取得第一批付費客戶。",
+      "label": "Tenfold AI"
+    },
+    {
+      "text": "在 IEEE TKDE 發表推薦系統公平性的研究。",
+      "label": "IEEE TKDE"
+    },
+    {
+      "text": "AWS Certified Developer — Associate",
+      "label": "AWS Certified Developer — Associate"
+    }
+  ]
+}

@@ -3,21 +3,34 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ui/ThemeToggle';
+import LanguageSwitch from '@/components/layout/LanguageSwitch';
+import type { Locale } from '@/lib/i18n/config';
 
-export default function Header() {
+type Labels = {
+  about: string;
+  gallery: string;
+  blog: string;
+  contact: string;
+  menu: string;
+  theme: string;
+  language: string;
+};
+
+export default function Header({ locale, labels }: { locale: Locale; labels: Labels }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const home = `/${locale}`;
 
   const isActive = (path: string) => {
-    if (path === '/') return pathname === '/';
+    if (path === home) return pathname === home;
     return pathname.startsWith(path);
   };
 
   const navLinks = [
-    { href: '/about', label: 'About' },
-    { href: '/projects', label: 'Gallery' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/contact', label: 'Contact' },
+    { href: `${home}/about`, label: labels.about },
+    { href: `${home}/projects`, label: labels.gallery },
+    { href: `${home}/blog`, label: labels.blog },
+    { href: `${home}/contact`, label: labels.contact },
   ];
 
   return (
@@ -25,14 +38,15 @@ export default function Header() {
       <div className="container flex items-center justify-between h-16">
         {/* Logo */}
         <Link
-          href="/"
+          href={home}
+          lang="en"
           className="font-display text-2xl font-medium text-ink dark:text-ink-dark hover:opacity-70 transition-opacity"
         >
           Samuel Toh
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6">
           <nav className="hidden sm:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
@@ -52,13 +66,16 @@ export default function Header() {
           {/* Thin divider */}
           <div className="hidden sm:block w-px h-5 bg-border dark:bg-border-dark" />
 
-          <ThemeToggle />
+          <LanguageSwitch locale={locale} label={labels.language} />
+
+          <ThemeToggle label={labels.theme} />
 
           {/* Hamburger button — mobile only */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="sm:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
-            aria-label="Toggle menu"
+            aria-label={labels.menu}
+            aria-expanded={menuOpen}
           >
             <span
               className={`block w-5 h-px bg-ink dark:bg-ink-dark transition-all duration-200 ${

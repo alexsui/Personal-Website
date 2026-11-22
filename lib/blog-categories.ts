@@ -1,7 +1,7 @@
 export const blogCategories = [
-  { id: 'recommendation', label: 'Recommendation Systems' },
-  { id: 'data-engineering', label: 'Data Engineering' },
-  { id: 'product', label: 'Product Development' },
+  { id: 'recommendation', label: { en: 'Recommendation Systems', zh: '推薦系統' } },
+  { id: 'data-engineering', label: { en: 'Data Engineering', zh: '資料工程' } },
+  { id: 'product', label: { en: 'Product Development', zh: '產品開發' } },
 ] as const;
 
 export type BlogCategory = (typeof blogCategories)[number];

@@ -3,11 +3,22 @@ import Image from 'next/image';
 import { DbProfile } from '@/lib/db/types';
 import AuthGate from '@/components/admin/AuthGate';
 import EditProfileButton from '@/components/admin/EditProfileButton';
-import { PROFESSIONAL_FOCUS } from '@/lib/seo';
+import type { Locale } from '@/lib/i18n/config';
+import type { Dictionary } from '@/lib/i18n/dictionaries';
+import { localizeHref } from '@/lib/i18n/paths';
+import type { LocalizedProfile } from '@/lib/i18n/translations';
 
-type Props = { profile: DbProfile };
+type Props = {
+  /** Untouched source record, for the editor and shared fields such as name and photo. */
+  profile: DbProfile;
+  /** Introduction in the page language, or null while its translation is out of date. */
+  view: LocalizedProfile | null;
+  locale: Locale;
+  dict: Dictionary;
+  adminNotice?: React.ReactNode;
+};
 
-export default function Hero({ profile }: Props) {
+export default function Hero({ profile, view, locale, dict, adminNotice }: Props) {
   return (
     <section className="py-20 sm:py-28">
       <div className="container">
@@ -16,30 +27,37 @@ export default function Hero({ profile }: Props) {
           <div className="animate-fade-in-up">
             <div className="flex flex-wrap items-baseline gap-3 mb-6">
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-medium leading-[1.05] text-ink dark:text-ink-dark">
-                Hi, I&apos;m{' '}
-                <span className="italic">{profile.name.split(' ')[0]}</span>
+                {dict.home.greeting}{' '}
+                <span lang="en" className="italic">{profile.name.split(' ')[0]}</span>
               </h1>
               <AuthGate>
                 <EditProfileButton profile={profile} />
               </AuthGate>
             </div>
+            {adminNotice}
 
             <p className="text-base sm:text-lg font-medium text-ink dark:text-ink-dark mb-5">
-              Machine Learning Engineer · {PROFESSIONAL_FOCUS}
+              {dict.jobTitle} · {dict.focus}
             </p>
 
             {/* Bio */}
             <div className="space-y-4 text-base sm:text-lg text-ink-secondary dark:text-ink-dark-secondary leading-relaxed max-w-lg lg:max-w-2xl mb-10">
-              {profile.bio.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
+              {view ? (
+                view.bio.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))
+              ) : (
+                <p>{dict.home.profileUnavailable}</p>
+              )}
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4">
-              <Button href={profile.cta.href ?? '/about'}>{profile.cta.label ?? 'About me'}</Button>
-              <Button href="/contact" variant="secondary">
-                Get in touch
+              <Button href={localizeHref(profile.cta?.href ?? '/about', locale)}>
+                {view?.ctaLabel ?? dict.home.aboutMe}
+              </Button>
+              <Button href={`/${locale}/contact`} variant="secondary">
+                {dict.home.getInTouch}
               </Button>
             </div>
           </div>
@@ -67,14 +85,14 @@ export default function Hero({ profile }: Props) {
         </div>
 
         {/* Highlights */}
-        {profile.highlights && profile.highlights.length > 0 && (
+        {view && view.highlights.length > 0 && (
           <div
             className="mt-20 animate-fade-in-up"
             style={{ animationDelay: '240ms' }}
           >
-            <p className="section-label mb-5">Highlights</p>
+            <p className="section-label mb-5">{dict.home.highlights}</p>
             <ul className="space-y-2.5 text-ink-secondary dark:text-ink-dark-secondary">
-              {profile.highlights.map((h, i) => (
+              {view.highlights.map((h, i) => (
                 <li key={i} className="flex items-baseline gap-3">
                   <span className="w-1 h-1 rounded-full bg-ink-muted shrink-0 translate-y-[-1px]" />
                   {h.url && h.label && h.text.includes(h.label) ? (

@@ -182,20 +182,3 @@ export function getCollectionBySlug(slug: string): GalleryCollection | null {
     description: content.trim(),
   };
 }
-
-export function formatCollectionDate(date: string, endDate?: string): string {
-  const start = new Date(date);
-  if (!endDate) {
-    return start.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-  }
-  const end = new Date(endDate);
-  const sameMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
-  const sameYear = start.getFullYear() === end.getFullYear();
-  if (sameMonth) {
-    return `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${end.getDate()}, ${end.getFullYear()}`;
-  }
-  if (sameYear) {
-    return `${start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${end.getFullYear()}`;
-  }
-  return `${start.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })} – ${end.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}`;
-}

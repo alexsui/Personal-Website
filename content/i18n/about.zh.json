@@ -1,0 +1,205 @@
+{
+  "4e9f85f2-1789-4206-b80b-e392414a7ee1": {
+    "sourceLocale": "en",
+    "sourceHash": "60abc95bbb83c919",
+    "status": "published",
+    "title": "momo",
+    "subtitle": "機器學習工程師",
+    "date_start": "2026 年 5 月",
+    "date_end": "至今",
+    "content": {
+      "bullets": [
+        "從模型特徵、calibration 到 serving 門檻，開發新的推薦排序策略，線上 A/B 測試顯示相較於既有的線上設定，**CTR 相對提升 6.75%**。",
+        "建置並評估**候選召回模型**與 pipeline，包含 user-to-item 召回、離線評估，以及與排序的整合。",
+        "透過延遲 profiling 與效能驗證，優化推薦服務在召回、Redis 特徵存取與模型推論上的表現。",
+        "建立召回覆蓋率、模型輸入、分數分布與 calibration 的監控，並修正曝光 label 與缺漏的情境資訊，提升訓練資料品質。"
+      ],
+      "location": "台北"
+    }
+  },
+  "39cb40da-b5ea-4ea1-860b-179b4d2641e1": {
+    "sourceLocale": "en",
+    "sourceHash": "d2850da9d4eedeb7",
+    "status": "published",
+    "title": "Tenfold AI",
+    "subtitle": "生成式 AI 工程師",
+    "date_start": "2025 年 4 月",
+    "date_end": "2026 年 4 月",
+    "content": {
+      "bullets": [
+        "主導正式上線的法律研究與文件審查 AI Agent，從需求一路到部署，協助公司取得**第一批付費客戶**。",
+        "以自動產生的 QA 資料集、LLM-as-a-Judge 與 LangSmith 建立 **LLM 評估與監控** pipeline，追蹤 prompt，並找出虛構法律引文等失誤。",
+        "透過 context offloading、摘要、subagent 隔離、tool call 次數限制與 prompt caching，**將 API 成本降低 60–75%**。",
+        "建立 AWS 資料 pipeline 與文件工作區，讓 AI Agent 能處理使用者上傳的檔案，並跨司法管轄區檢索法律資訊。"
+      ],
+      "location": "台灣台北"
+    }
+  },
+  "572f6536-24c5-4808-949f-9ce5202926ed": {
+    "sourceLocale": "en",
+    "sourceHash": "f0c3d7b76d73dd93",
+    "status": "published",
+    "title": "玉山銀行",
+    "subtitle": "機器學習工程師實習生",
+    "date_start": "2023 年 7 月",
+    "date_end": "2023 年 8 月",
+    "content": {
+      "bullets": [
+        "研究自監督學習（Self-Supervised Learning）方案，改善交易紀錄的特徵萃取流程。",
+        "針對時間序列資料，設計並評估結合 denoising autoencoder 與對比學習的 SSL 方法。",
+        "達成**特徵利用率提升 91%**（從 9.4% 到 18%），以及**模型表現提升 10%**。"
+      ],
+      "location": "台灣台北"
+    }
+  },
+  "66722841-fb7b-497d-868e-7dc0790752d9": {
+    "sourceLocale": "en",
+    "sourceHash": "418ab45068f5aa02",
+    "status": "published",
+    "title": "國立陽明交通大學",
+    "subtitle": "資訊管理與財務金融學系碩士（資料科學組）",
+    "date_start": "2022 年 9 月",
+    "date_end": "2024 年 7 月",
+    "content": {
+      "gpa": "4.27 / 4.3",
+      "bullets": [
+        "獲頒**學業優秀獎**",
+        "修習課程：機器學習、深度學習、資料探勘、自然語言處理"
+      ]
+    }
+  },
+  "13745cf1-f01e-43a6-af48-ad5be847c18d": {
+    "sourceLocale": "en",
+    "sourceHash": "ce4a1213ca3a028a",
+    "status": "published",
+    "title": "國立成功大學",
+    "subtitle": "交通管理科學系學士",
+    "date_start": "2018 年 9 月",
+    "date_end": "2022 年 6 月",
+    "content": {
+      "gpa": "3.99/ 4.3",
+      "bullets": []
+    }
+  },
+  "7909732a-f59f-417c-9620-933ce5842408": {
+    "sourceLocale": "en",
+    "sourceHash": "2562067b1d67206b",
+    "status": "published",
+    "title": "FairCDSR: Fairness-Aware Cross-Domain Sequential Recommendation via Multi-Interest Transfer and Contrastive Learning",
+    "subtitle": "IEEE Transactions on Knowledge and Data Engineering (TKDE), 37(9), 5214–5229 · 2025",
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "bullets": [
+        "與研究中評估的既有跨領域推薦及公平性推薦方法相比，整體**推薦表現提升 5–10%**。",
+        "透過序列擴增、對比學習與興趣轉移，縮小不同使用者族群之間的推薦差距。"
+      ]
+    }
+  },
+  "e8aea455-fcf0-4397-8587-a5a611152159": {
+    "sourceLocale": "en",
+    "sourceHash": "2e12dd3be25055ec",
+    "status": "published",
+    "title": "斐陶斐榮譽學會會員（**學業成績前 3%**）",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {}
+  },
+  "5b710438-7317-46a5-8eef-7a81b6f8a521": {
+    "sourceLocale": "en",
+    "sourceHash": "9f7275c43f496dba",
+    "status": "published",
+    "title": "AI CUP 2023 佳作：多模態病理嗓音分類競賽，**150 隊中排名第 16**",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {}
+  },
+  "2379ef83-82ee-4e2c-8c7a-5d450d1c321d": {
+    "sourceLocale": "en",
+    "sourceHash": "5f6d55de36bd6e74",
+    "status": "published",
+    "title": "AWS Certified Developer -- Associate（2026 年 1 月）",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {}
+  },
+  "0e05338a-9357-45e9-a40c-3bda31ae0a77": {
+    "sourceLocale": "en",
+    "sourceHash": "7ff76b1e82415ff7",
+    "status": "published",
+    "title": "推薦系統",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "items": [
+        "推薦系統",
+        "候選召回",
+        "廣告排序"
+      ]
+    }
+  },
+  "c399de8b-2f9d-4491-831c-e519218e3b97": {
+    "sourceLocale": "en",
+    "sourceHash": "a3ccbbd47f8affdb",
+    "status": "published",
+    "title": "機器學習",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "items": [
+        "機器學習",
+        "CTR 建模",
+        "A/B 測試"
+      ]
+    }
+  },
+  "debd699b-d059-4a6f-b0bf-0878476b88ff": {
+    "sourceLocale": "en",
+    "sourceHash": "5e4f57da28956d14",
+    "status": "published",
+    "title": "AI Agent 與檢索",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "items": [
+        "AI Agent",
+        "資訊檢索",
+        "LLM 評估"
+      ]
+    }
+  },
+  "76c18e07-236b-42c4-92b7-737ce51d6fee": {
+    "sourceLocale": "en",
+    "sourceHash": "57d424f9cd55c06e",
+    "status": "published",
+    "title": "雲端與基礎架構",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "items": [
+        "MLOps",
+        "AWS",
+        "GCP"
+      ]
+    }
+  },
+  "7432c652-a754-4718-b13e-51d2c65a6544": {
+    "sourceLocale": "en",
+    "sourceHash": "1b2932b090a16c4c",
+    "status": "published",
+    "title": "攝影",
+    "subtitle": null,
+    "date_start": null,
+    "date_end": null,
+    "content": {
+      "description": "我喜歡拍自然風景、街頭生活和人，在日常片刻裡找到美。"
+    }
+  }
+}

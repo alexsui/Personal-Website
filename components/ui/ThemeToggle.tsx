@@ -1,14 +1,14 @@
 'use client';
 import { useTheme } from '@/components/providers/ThemeProvider';
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ label }: { label: string }) {
   const { theme, toggleTheme } = useTheme();
 
   return (
     <button
       onClick={toggleTheme}
       className="relative w-9 h-9 rounded-full border border-border dark:border-border-dark hover:bg-surface-secondary dark:hover:bg-surface-dark-secondary transition-all duration-200 flex items-center justify-center"
-      aria-label="Toggle theme"
+      aria-label={label}
     >
       {/* Sun icon for light mode */}
       <svg

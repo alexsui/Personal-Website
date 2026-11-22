@@ -6,8 +6,10 @@ import EditButton from './EditButton';
 import EditorPanel from './EditorPanel';
 import PostEditor from './PostEditor';
 import { DbPost } from '@/lib/db/types';
+import type { Locale } from '@/lib/i18n/config';
 
-export default function EditPostButton({ post }: { post: DbPost }) {
+// Always receives the raw database record, never a translated view.
+export default function EditPostButton({ post, sourceLocale }: { post: DbPost; sourceLocale: Locale }) {
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
 
@@ -21,7 +23,7 @@ export default function EditPostButton({ post }: { post: DbPost }) {
         onClose={() => setOpen(false)}
         title="Edit Post"
       >
-        <PostEditor post={post} onClose={() => setOpen(false)} />
+        <PostEditor post={post} sourceLocale={sourceLocale} onClose={() => setOpen(false)} />
       </EditorPanel>
     </>
   );
