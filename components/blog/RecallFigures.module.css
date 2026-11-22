@@ -1,0 +1,354 @@
+.figure {
+  --plot-accent: #24695b;
+  --plot-on-accent: #fff;
+  --plot-tint: #dbe9df;
+  margin: clamp(1.5rem, 4vw, 2.25rem) 0 2.75rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface-elevated);
+}
+
+:global(.dark) .figure {
+  --plot-accent: #9bd2b8;
+  --plot-on-accent: #182722;
+  --plot-tint: #344b42;
+}
+
+.caption,
+.context dt,
+.barLabel {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.caption {
+  margin-top: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.controls button:hover {
+  border-color: var(--plot-accent);
+}
+
+.controls button[aria-pressed='true'] {
+  color: var(--plot-on-accent);
+  border-color: var(--plot-accent);
+  background: var(--plot-accent);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--plot-accent);
+  outline-offset: 3px;
+}
+
+.context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--plot-accent);
+  background: var(--surface-secondary);
+  font-size: 0.92rem;
+}
+
+.context dt {
+  color: var(--ink-muted);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.35rem, 1.8vw, 0.65rem);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface-elevated);
+  animation: enter 280ms ease-out both;
+}
+
+.product:nth-child(3) {
+  animation-delay: 45ms;
+}
+
+.productImage {
+  min-height: clamp(3rem, 12vw, 5.25rem);
+  display: grid;
+  place-items: center;
+  background: var(--product-backdrop);
+  color: var(--product-ink);
+}
+
+.product[data-color='clay'] {
+  --product-backdrop: #eee0d3;
+  --product-ink: #805747;
+}
+.product[data-color='sand'] {
+  --product-backdrop: #eee9da;
+  --product-ink: #77613d;
+}
+.product[data-color='slate'] {
+  --product-backdrop: #e2e7eb;
+  --product-ink: #4f657b;
+}
+.product[data-color='moss'] {
+  --product-backdrop: #e1ecdd;
+  --product-ink: #436e56;
+}
+.product[data-color='rose'] {
+  --product-backdrop: #efe1e9;
+  --product-ink: #84546f;
+}
+
+.productName {
+  padding: 0.45rem 0.4rem;
+  text-align: center;
+  font-size: clamp(0.7rem, 2.8vw, 0.86rem);
+}
+
+.lantern,
+.tent,
+.mat {
+  display: block;
+  position: relative;
+  width: 1.5rem;
+  height: 1.65rem;
+  border: 2px solid currentColor;
+}
+
+.lantern {
+  border-radius: 0.3rem;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    currentColor 5px 6px
+  );
+}
+
+.lantern::before {
+  content: '';
+  position: absolute;
+  width: 0.7rem;
+  height: 0.45rem;
+  left: 50%;
+  top: -0.55rem;
+  transform: translateX(-50%);
+  border: 2px solid currentColor;
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+
+.tent {
+  width: 2.4rem;
+  height: 1.8rem;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.tent::after {
+  content: '';
+  position: absolute;
+  inset: 40% 30% 0;
+  background: var(--product-backdrop);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.mat {
+  width: 1.6rem;
+  height: 2rem;
+  border-radius: 0.2rem;
+  transform: rotate(-15deg);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 5px,
+    currentColor 5px 6px
+  );
+}
+
+.chart {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 0.45rem;
+  background: var(--surface-secondary);
+}
+
+.training {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.sequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  list-style: decimal inside;
+}
+
+.sequence li,
+.targetItem {
+  padding: 0.6rem;
+  border-radius: 0.35rem;
+  font-size: 0.85rem;
+  background: var(--surface-secondary);
+}
+
+.target {
+  border-left: 1px dashed var(--border);
+  padding-left: 0.75rem;
+}
+
+.targetItem {
+  margin-top: 0.7rem;
+  background: var(--plot-tint);
+  color: var(--ink);
+  text-align: center;
+}
+
+.chartRow {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.chartLabel {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.bar {
+  position: relative;
+  height: 0.75rem;
+}
+
+.expected,
+.observed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0.22rem;
+}
+
+.expected {
+  background: var(--plot-tint);
+  border: 1px solid var(--plot-accent);
+}
+
+.observed {
+  background: var(--plot-accent);
+  transition: width 360ms ease;
+}
+
+.barLabel {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.impressions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.2rem, 1.4vw, 0.6rem);
+  max-width: 9rem;
+  margin: 0 auto 0.65rem;
+}
+
+.tile {
+  display: block;
+  aspect-ratio: 1;
+  max-height: 3.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.3rem;
+  background: var(--surface-secondary);
+}
+
+.tile[data-filled='true'] {
+  border-color: var(--plot-accent);
+  border-style: solid;
+  background: var(--plot-accent);
+}
+
+.outcomes {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.outcomes th,
+.outcomes td {
+  padding: 0.85rem 0.4rem;
+  vertical-align: middle;
+}
+
+.outcomes thead th {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.outcomes tbody th {
+  width: 30%;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.outcomes tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.outcomes tbody td {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product {
+    animation: none;
+  }
+
+  .controls button,
+  .observed {
+    transition: none;
+  }
+}

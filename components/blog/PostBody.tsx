@@ -1,17 +1,57 @@
-import { Fragment } from 'react';
 import ImpressionTimeline from './ImpressionTimeline';
+import {
+  RecallCalibration,
+  RecallCandidates,
+  RecallOutcomes,
+  RecallTraining,
+} from './RecallFigures';
 
-export default function PostBody({ html, language, preview = false }: { html: string; language: string; preview?: boolean }) {
-  // Only a standalone paragraph in sanitized Markdown can mount this figure.
-  const sections = html.split('<p>{{impression-timeline}}</p>');
+const figures =
+  /(<p>\{\{(?:impression-timeline|recall-candidates|recall-training|recall-calibration|recall-outcomes)\}\}<\/p>)/;
+
+export default function PostBody({
+  html,
+  language,
+  preview = false,
+}: {
+  html: string;
+  language: string;
+  preview?: boolean;
+}) {
+  // Only standalone paragraphs in sanitized Markdown can mount these figures.
+  const sections = html.split(figures);
+  const impressionMarker = '<p>{{impression-timeline}}</p>';
+  const firstImpression = sections.indexOf(impressionMarker);
+
   return (
     <div lang={language}>
-      {sections.map((section, index) => (
-        <Fragment key={index}>
-          {index > 0 && <ImpressionTimeline anchor={!preview && index === 1} />}
-          {section && <div className="prose" dangerouslySetInnerHTML={{ __html: section }} />}
-        </Fragment>
-      ))}
+      {sections.map((section, index) => {
+        switch (section) {
+          case impressionMarker:
+            return (
+              <ImpressionTimeline
+                key={index}
+                anchor={!preview && index === firstImpression}
+              />
+            );
+          case '<p>{{recall-candidates}}</p>':
+            return <RecallCandidates key={index} />;
+          case '<p>{{recall-training}}</p>':
+            return <RecallTraining key={index} />;
+          case '<p>{{recall-calibration}}</p>':
+            return <RecallCalibration key={index} />;
+          case '<p>{{recall-outcomes}}</p>':
+            return <RecallOutcomes key={index} />;
+          default:
+            return section ? (
+              <div
+                key={index}
+                className="prose"
+                dangerouslySetInnerHTML={{ __html: section }}
+              />
+            ) : null;
+        }
+      })}
     </div>
   );
 }
