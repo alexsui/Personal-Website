@@ -31,7 +31,7 @@ const zh: Dictionary = {
     language: '語言',
   },
   home: {
-    greeting: '你好，我是',
+    greeting: '杜得人',
     aboutMe: '關於我',
     getInTouch: '聯絡我',
     highlights: '重點經歷',
