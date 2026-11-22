@@ -2,7 +2,7 @@
   "sourceLocale": "en",
   "sourceHash": "fe3fecddf439cd2f",
   "status": "published",
-  "bio": "我的背景是推薦系統研究，後來投入法律研究與文件審查的 AI Agent 開發。現在是 momo 的機器學習工程師，負責廣告推薦系統候選召回與排序。\n\n我會在這裡寫下正在做的事、正在學的東西，以及還在想的問題。\n\n工作之外，我喜歡攝影拍風景、街頭和人。",
+  "bio": "我原本做推薦系統研究，後來投入法律研究與文件審查的 AI Agent 開發。現在是 momo 的機器學習工程師，負責廣告推薦系統候選召回與排序。\n\n我會在這裡寫下正在做的事、正在學的東西，以及還在想的問題。\n\n工作之外，我喜歡攝影拍風景、街頭和人。",
   "ctaLabel": "關於我",
   "highlights": [
     {
@@ -10,7 +10,7 @@
       "label": "momo"
     },
     {
-      "text": "在 Tenfold AI 打造正式上線的法律研究與文件審查 AI Agent，協助公司取得第一批付費客戶。",
+      "text": "在 Tenfold AI 開發並上線法律研究與文件審查 AI Agent，協助公司取得第一批付費客戶。",
       "label": "Tenfold AI"
     },
     {

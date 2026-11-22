@@ -9,7 +9,7 @@ const images = ['/images/gallery/alishan/DSCF0774.JPG', '/images/gallery/alishan
 
 const copy = {
   zh: {
-    products: [{ name: '商品 - 明信片A', alt: '午睡的貓' }, { name: '商品 - 明信片B', alt: '山間列車' }],
+    products: [{ name: '明信片 A', alt: '午睡的貓' }, { name: '明信片 B', alt: '山間列車' }],
     back: '返回列表',
     list: '推薦列表',
     open: (name: string) => '點開' + name,
@@ -20,12 +20,12 @@ const copy = {
     play: '播放示意',
   },
   en: {
-    products: [{ name: 'Product: Postcard A', alt: 'A cat napping' }, { name: 'Product: Postcard B', alt: 'A mountain train' }],
+    products: [{ name: 'Postcard A', alt: 'A cat napping' }, { name: 'Postcard B', alt: 'A mountain train' }],
     back: 'Back to list',
     list: 'Recommendations',
     open: (name: string) => 'Open ' + name,
     status: ['Recommendation list.', 'Product A details.', 'Back to the original list.'],
-    log: (shown: React.ReactNode) => <>List scored 1 time <span aria-hidden="true">·</span> Product A shown {shown}×</>,
+    log: (shown: React.ReactNode) => <>List scored once <span aria-hidden="true">·</span> Product A shown {shown}×</>,
     pause: 'Pause',
     resume: 'Continue',
     play: 'Play demo',

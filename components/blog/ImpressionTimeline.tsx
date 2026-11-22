@@ -26,8 +26,8 @@ const copy: Record<Locale, {
     cutoffGroup: 'Feature cutoff',
     marker: 'Cutoff',
     order: 'Order of events',
-    score: <>At the first scoring, the user hasn’t opened A yet. Training on this sample should <strong>exclude this view</strong>.</>,
-    exposure: <>With the repeat impression as the cutoff, the sample <strong>includes a view that happened after scoring</strong>, which leaks data.</>,
+    score: <>When the model first scores the list, the user hasn’t opened A yet. This training sample should <strong>exclude that view</strong>.</>,
+    exposure: <>With the repeat impression as the cutoff, the sample <strong>includes a view that happened after scoring</strong>, causing data leakage.</>,
   },
 };
 

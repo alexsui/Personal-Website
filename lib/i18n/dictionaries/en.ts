@@ -15,7 +15,7 @@ const en = {
     contactTitle: 'Contact',
     contactDescription: 'Get in touch with Samuel Toh by email or connect on LinkedIn.',
     galleryTitle: 'Photography',
-    galleryDescription: 'Photo albums and individual frames from Samuel Toh’s travels and everyday life.',
+    galleryDescription: 'Photo albums and moments from Samuel Toh’s travels and everyday life.',
     albumTitle: (title: string) => `${title} — Photography`,
     albumDescription: (location: string) => `Photographs from ${location} by Samuel Toh.`,
     notFoundTitle: 'Page not found',
@@ -47,8 +47,8 @@ const en = {
   about: {
     heading: 'About Me',
     intro: [
-      'I’m a Machine Learning Engineer working across recommendation systems and AI agents. At momo, I work on candidate retrieval and ranking for the ads recommendation system. My research on fairness in cross-domain sequential recommendation was published in IEEE TKDE.',
-      'Previously at Tenfold AI, I built production AI agents for legal research and document review, including retrieval-augmented generation (RAG), multi-turn conversations, and LLM evaluation. I write about the engineering decisions and lessons behind this work.',
+      'I’m a Machine Learning Engineer at momo, where I work on candidate retrieval and ranking for ad recommendations. Before that, I researched fairness in cross-domain sequential recommendation. That work was published in IEEE TKDE.',
+      'At Tenfold AI, I built and deployed AI agents for legal research and document review, working on retrieval-augmented generation (RAG), multi-turn conversations, and LLM evaluation. I write here about the decisions I made along the way and what I learned from the work.',
     ],
     readWriting: 'Read my writing',
     viewPhotography: 'View my photography',
