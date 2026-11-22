@@ -47,7 +47,7 @@ const en = {
   about: {
     heading: 'About Me',
     intro: [
-      'I’m a Machine Learning Engineer working across recommendation systems and AI agents. At momo, I work on candidate retrieval and ads ranking. My research on fairness in cross-domain sequential recommendation was published in IEEE TKDE.',
+      'I’m a Machine Learning Engineer working across recommendation systems and AI agents. At momo, I work on candidate retrieval and ranking for the ads recommendation system. My research on fairness in cross-domain sequential recommendation was published in IEEE TKDE.',
       'Previously at Tenfold AI, I built production AI agents for legal research and document review, including retrieval-augmented generation (RAG), multi-turn conversations, and LLM evaluation. I write about the engineering decisions and lessons behind this work.',
     ],
     readWriting: 'Read my writing',

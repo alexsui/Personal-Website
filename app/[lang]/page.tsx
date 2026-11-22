@@ -37,7 +37,7 @@ const defaultProfile: DbProfile = {
   id: '',
   name: 'Samuel Toh',
   chinese_name: '杜得人',
-  bio: 'My background is in recommendation systems research. I later worked on AI agents for legal research and document review. I’m now a Machine Learning Engineer at momo, working on candidate retrieval and ads ranking.\n\nI write about what I’m working on, what I’m learning, and the questions I’m still figuring out.\n\nOutside of work, I take photos of landscapes, streets, and people.',
+  bio: 'My background is in recommendation systems research. I later worked on AI agents for legal research and document review. I’m now a Machine Learning Engineer at momo, working on candidate retrieval and ranking for the ads recommendation system.\n\nI write about what I’m working on, what I’m learning, and the questions I’m still figuring out.\n\nOutside of work, I take photos of landscapes, streets, and people.',
   photo_url: '/images/profile.jpg',
   email: '',
   social: {},

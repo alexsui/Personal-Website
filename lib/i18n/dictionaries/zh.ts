@@ -47,7 +47,7 @@ const zh: Dictionary = {
   about: {
     heading: '關於我',
     intro: [
-      '我是機器學習工程師，工作橫跨推薦系統與 AI Agent。目前在 momo 負責候選召回與廣告排序。我在跨領域序列推薦公平性方面的研究，已發表於 IEEE TKDE。',
+      '我是機器學習工程師，工作橫跨推薦系統與 AI Agent。目前在 momo 負責廣告推薦系統候選召回與排序。我在跨領域序列推薦公平性方面的研究，已發表於 IEEE TKDE。',
       '先前在 Tenfold AI，我打造了正式上線的法律研究與文件審查 AI Agent，涵蓋檢索增強生成（RAG）、多輪對話與 LLM 評估。我會在這裡記錄這些工作背後的工程決策與心得。',
     ],
     readWriting: '閱讀我的文章',

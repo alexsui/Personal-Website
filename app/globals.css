@@ -50,6 +50,11 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--ink);
 }
 
+/* Keep Latin punctuation out of the full-width CJK fallback on English headings. */
+:lang(en):is(h1, h2, h3, h4, h5, h6, .font-display) {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
 /* Container */
 .container {
   @apply mx-auto max-w-5xl px-6;
