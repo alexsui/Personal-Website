@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { LOCALE_COOKIE, otherLocale, type Locale } from '@/lib/i18n/config';
+import { otherLocale, type Locale } from '@/lib/i18n/config';
 import { localizeHref, switchLocaleHref } from '@/lib/i18n/paths';
 
 const options = [
@@ -33,10 +33,6 @@ export default function LanguageSwitch({ locale, label }: { locale: Locale; labe
     };
   }, [pathname, refresh]);
 
-  function remember() {
-    document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
-  }
-
   return (
     <div role="group" aria-label={label} className="flex items-center text-sm font-medium">
       {options.map((option, index) => (
@@ -58,8 +54,6 @@ export default function LanguageSwitch({ locale, label }: { locale: Locale; labe
               onFocus={refresh}
               onPointerDown={refresh}
               onContextMenu={refresh}
-              onClick={remember}
-              onAuxClick={remember}
               className="px-1.5 py-1 rounded text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               {option.text}

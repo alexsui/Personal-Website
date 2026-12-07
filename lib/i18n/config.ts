@@ -2,7 +2,6 @@
 export const locales = ['zh', 'en'] as const;
 export type Locale = (typeof locales)[number];
 
-export const LOCALE_COOKIE = 'lang';
 export const DEFAULT_LOCALE: Locale = 'en';
 
 // BCP 47 tags for <html lang>, hreflang and JSON-LD inLanguage.

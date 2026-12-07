@@ -74,37 +74,18 @@ export function legacyRedirectPath(pathname: string): string | null {
 export const UNMATCHED_PATH = '/zh/__not-found__/_';
 
 export type ProxyDecision =
-  | { type: 'negotiate' }
   | { type: 'redirect'; pathname: string }
   | { type: 'not-found' }
   | { type: 'next' };
 
 /** What the proxy does with a request path. */
 export function proxyDecision(pathname: string): ProxyDecision {
-  if (pathname === '/') return { type: 'negotiate' };
+  // A stable permanent destination makes the default-language home the canonical URL.
+  if (pathname === '/') return { type: 'redirect', pathname: `/${DEFAULT_LOCALE}` };
   const legacy = legacyRedirectPath(pathname);
   if (legacy) return { type: 'redirect', pathname: legacy };
   // Localized pages, API routes, framework files and assets pass through untouched.
   if (stripLocale(pathname).locale || !isLocalizableHref(pathname)) return { type: 'next' };
   // Any other first segment (/fr, /xx/about) is an unsupported language.
   return { type: 'not-found' };
-}
-
-/** Locale for the bare domain: saved choice, then browser preference, then English. */
-export function negotiateLocale(cookie: string | undefined, acceptLanguage: string | null): Locale {
-  if (isLocale(cookie)) return cookie;
-  const ranked = (acceptLanguage ?? '')
-    .split(',')
-    .map((part, index) => {
-      const [tag, ...params] = part.trim().toLowerCase().split(';');
-      const q = params.map((p) => /^\s*q=([\d.]+)\s*$/.exec(p)?.[1]).find(Boolean);
-      return { tag, q: q === undefined ? 1 : Number(q), index };
-    })
-    .filter(({ tag, q }) => tag && q > 0)
-    .sort((a, b) => b.q - a.q || a.index - b.index);
-  for (const { tag } of ranked) {
-    if (tag === 'zh' || tag.startsWith('zh-')) return 'zh';
-    if (tag === 'en' || tag.startsWith('en-')) return 'en';
-  }
-  return DEFAULT_LOCALE;
 }

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {
   legacyRedirectPath,
   localizeHref,
-  negotiateLocale,
   newRecordPath,
   proxyDecision,
   stripLocale,
@@ -80,19 +79,8 @@ test('localized, API, asset and unknown paths are never redirected (no loops)', 
   }
 });
 
-test('the bare domain picks the saved choice, then browser preference, then English', () => {
-  assert.equal(negotiateLocale('zh', 'en-US,en;q=0.9'), 'zh');
-  assert.equal(negotiateLocale(undefined, 'zh-TW,zh;q=0.9,en;q=0.8'), 'zh');
-  assert.equal(negotiateLocale(undefined, 'zh-CN'), 'zh');
-  assert.equal(negotiateLocale(undefined, 'en;q=0.5,zh-TW;q=0.9'), 'zh');
-  assert.equal(negotiateLocale(undefined, 'fr-FR,en;q=0.7,zh;q=0.6'), 'en');
-  assert.equal(negotiateLocale('fr', 'ja'), 'en');
-  assert.equal(negotiateLocale(undefined, null), 'en');
-  assert.equal(negotiateLocale(undefined, 'zh;q=0,en'), 'en');
-});
-
-test('the proxy negotiates the root, redirects legacy URLs and 404s unsupported languages only', () => {
-  assert.deepEqual(proxyDecision('/'), { type: 'negotiate' });
+test('the proxy redirects the root to English, preserves legacy URLs and 404s unsupported languages only', () => {
+  assert.deepEqual(proxyDecision('/'), { type: 'redirect', pathname: '/en' });
   assert.deepEqual(proxyDecision('/blog/faircdsr'), { type: 'redirect', pathname: '/zh/blog/faircdsr' });
   for (const path of ['/fr', '/fr/blog', '/xx/about', '/zhx', '/english']) {
     assert.deepEqual(proxyDecision(path), { type: 'not-found' }, path);

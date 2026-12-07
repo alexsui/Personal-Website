@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { DbProfile } from './db/types.ts';
-import { htmlLang, locales, ogLocale, type Locale } from './i18n/config.ts';
+import { DEFAULT_LOCALE, htmlLang, locales, ogLocale, type Locale } from './i18n/config.ts';
 
 export const SITE_URL = 'https://samueltoh.dev';
 export const PERSON_ID = `${SITE_URL}/about#person`;
@@ -20,7 +20,8 @@ export function languageAlternates(path: string, available: readonly Locale[]): 
   const languages: Record<string, string> = Object.fromEntries(
     published.map((locale) => [htmlLang[locale], localeUrl(locale, path)])
   );
-  if (path === '/') languages['x-default'] = `${SITE_URL}/`;
+  // Use the published fallback page itself, never a language-negotiating redirect.
+  if (published.includes(DEFAULT_LOCALE)) languages['x-default'] = localeUrl(DEFAULT_LOCALE, path);
   return languages;
 }
 

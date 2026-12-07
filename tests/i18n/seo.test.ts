@@ -20,6 +20,7 @@ test('each language version is canonical to itself with reciprocal hreflang', ()
     assert.deepEqual(meta.alternates?.languages, {
       'zh-Hant': `${SITE}/zh/blog/ctr-lift`,
       en: `${SITE}/en/blog/ctr-lift`,
+      'x-default': `${SITE}/en/blog/ctr-lift`,
     });
     assert.equal((meta.openGraph as { locale?: string }).locale, locale === 'zh' ? 'zh_TW' : 'en_US');
   }
@@ -32,10 +33,17 @@ test('single-language pages advertise no alternates', () => {
   assert.equal((meta.openGraph as { alternateLocale?: unknown }).alternateLocale, undefined);
 });
 
-test('only the home page has an x-default pointing at the language chooser', () => {
-  assert.equal(languageAlternates('/', ['zh', 'en'])?.['x-default'], `${SITE}/`);
-  assert.equal(languageAlternates('/', ['zh', 'en'])?.en, `${SITE}/en`);
-  assert.equal(languageAlternates('/about', ['zh', 'en'])?.['x-default'], undefined);
+test('every published language pair uses its English page as x-default', () => {
+  for (const path of ['/', '/about', '/blog', '/contact', '/blog/faircdsr', '/projects/alishan']) {
+    const english = `${SITE}/en${path === '/' ? '' : path}`;
+    const languages = languageAlternates(path, ['zh', 'en']);
+    assert.equal(languages?.['x-default'], english);
+    assert.equal(languages?.en, english);
+  }
+  for (const available of [[], ['zh'], ['en']] as const) {
+    assert.equal(languageAlternates('/', available), undefined);
+    assert.equal(languageAlternates('/blog/x', available), undefined);
+  }
 });
 
 test('unavailable language versions are noindex without canonical or alternates', () => {
@@ -69,6 +77,9 @@ test('sitemap lists only published language versions, with reciprocal alternates
   for (const path of ['', '/about', '/blog', '/projects', '/contact', '/blog/ctr-lift', '/projects/alishan']) {
     assert.ok(urls.includes(`${SITE}/zh${path}`), path);
     assert.ok(urls.includes(`${SITE}/en${path}`), path);
+    for (const locale of ['zh', 'en']) {
+      assert.equal(byUrl.get(`${SITE}/${locale}${path}`)?.alternates?.languages?.['x-default'], `${SITE}/en${path}`);
+    }
   }
   // Stale translation: only the source language, and no hreflang.
   assert.ok(urls.includes(`${SITE}/zh/blog/stale`));
