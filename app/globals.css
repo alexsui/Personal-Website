@@ -166,14 +166,11 @@ h1, h2, h3, h4, h5, h6 {
   @apply mb-6;
 }
 
-.prose > p > strong {
-  color: var(--ink);
-  font-weight: 650;
-}
+.prose > p > strong { font-weight: 650; }
+.prose mark { font-weight: 550; }
 
-.prose mark {
+.prose :is(mark, strong) {
   color: var(--ink);
-  font-weight: 550;
   background: linear-gradient(transparent 63%, var(--marker) 63% 96%, transparent 96%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -190,7 +187,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (forced-colors: active), print {
-  .prose mark { background: none; font-weight: 700; }
+  .prose :is(mark, strong) {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .prose mark { font-weight: 700; }
 }
 
 .prose a {
