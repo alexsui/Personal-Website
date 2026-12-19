@@ -8,6 +8,12 @@ from the current translation. A draft or stale translation is excluded. A change
 source disables curated copy, extra section headings and artwork for that article
 until the version in `lib/portfolio.ts` has been reviewed.
 
+The bilingual passages in `lib/article-emphasis.ts` select existing prose by
+source revision and exact text. Keep these sparse. Use a short bold phrase for
+evidence, a marker for a key observation, and one standalone reflection at the
+end. A final sign-off or paper link can follow it. Recheck both languages when
+either version changes. Missing or ambiguous matches are left unstyled.
+
 For an editorial revision, compare the source and the translation, including the
 diagram labels and the distinction between illustrative data and measured results.
 Check the text in `scripts/generate-social.mjs` against both article titles.
@@ -49,5 +55,5 @@ New uploads are rotated and re-encoded without metadata. Existing images are unc
    No external CSP collector is configured.
 
 Run `npm run typecheck`, `npm test` and `npm run build` with a configured public
-data source. Set `I18N_SNAPSHOT` to a public export to include the two tests
+data source. Set `I18N_SNAPSHOT` to a public export to include tests
 requiring a content snapshot.

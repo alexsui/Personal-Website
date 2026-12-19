@@ -10,6 +10,8 @@
 
 :root {
   --surface: #f6f4ef;
+  --annotation: #994424;
+  --marker: rgb(216 153 98 / 36%);
   --surface-secondary: #efede7;
   --surface-elevated: #ffffff;
   --ink: #1a1815;
@@ -21,6 +23,8 @@
 
 .dark {
   --surface: #1a1815;
+  --annotation: #ffac85;
+  --marker: rgb(233 155 100 / 36%);
   --surface-secondary: #242220;
   --surface-elevated: #2e2c29;
   --ink: #e8e5e0;
@@ -162,6 +166,33 @@ h1, h2, h3, h4, h5, h6 {
   @apply mb-6;
 }
 
+.prose > p > strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.prose mark {
+  color: var(--ink);
+  font-weight: 550;
+  background: linear-gradient(transparent 63%, var(--marker) 63% 96%, transparent 96%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose .article-closing {
+  margin-block: 1.45em;
+  padding-inline-start: 0.88em;
+  border-inline-start: 2px solid var(--annotation);
+  color: var(--ink);
+  font: 500 clamp(1.125rem, 2.3vw, 1.28rem)/1.65 Georgia, 'Songti TC', 'Noto Serif TC', serif;
+  text-wrap: pretty;
+  break-inside: avoid;
+}
+
+@media (forced-colors: active), print {
+  .prose mark { background: none; font-weight: 700; }
+}
+
 .prose a {
   @apply text-ink dark:text-ink-dark underline underline-offset-4 decoration-border dark:decoration-border-dark hover:decoration-ink dark:hover:decoration-ink-dark transition-colors;
 }
@@ -279,14 +310,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* In-article figures share the paper and type of the surrounding essay. */
 .editorial-figure {
-  --annotation: #994424;
   border-block: 1px solid var(--border);
   color: var(--ink);
   margin: 2.5rem 0;
   padding: 1.75rem 0;
   break-inside: avoid;
 }
-.dark .editorial-figure { --annotation: #ffac85; }
 .figure-title, .figure-note {
   font-family: Georgia, 'Songti TC', 'Noto Serif TC', serif;
   text-wrap: pretty;

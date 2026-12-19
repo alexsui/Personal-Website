@@ -1,6 +1,7 @@
 import { getPosts, getPostBySlug, getAllPostSlugs } from '@/lib/db/posts';
 import { getPostCategory } from '@/lib/blog-categories';
 import { getSession } from '@/lib/auth';
+import { articleEmphasis } from '@/lib/article-emphasis';
 import { articleLabels, featureFor } from '@/lib/portfolio';
 import { renderArticle } from '@/lib/markdown';
 import PostBody from '@/components/blog/PostBody';
@@ -84,7 +85,7 @@ export default async function PostPage({ params }: Props) {
   }
 
   const [{ html, headings, minutes }, profile, published] = await Promise.all([
-    renderArticle(view.content, locale, articleLabels(view)),
+    renderArticle(view.content, locale, articleLabels(view), articleEmphasis(view)),
     getProfile().catch(() => null),
     getPosts().catch(() => []),
   ]);
