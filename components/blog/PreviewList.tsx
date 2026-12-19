@@ -60,17 +60,17 @@ export default function PreviewList({ posts, highlights, collections, featuredPh
       )}
 
       {highlights.length > 0 && (
-        <details className="highlights border-t border-border dark:border-border-dark">
-          <summary className="cursor-pointer py-4 text-sm font-medium">{dict.home.highlights}</summary>
-          <ul className="space-y-2.5 list-disc pl-5 pb-6 text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
+        <section id="highlights" aria-labelledby="highlights-label" className="border-t border-border dark:border-border-dark py-5 md:py-8">
+          <h2 id="highlights-label" className="section-label !text-accent dark:!text-accent-dark">{dict.home.highlights}</h2>
+          <ul className="mt-4 grid gap-y-3 md:grid-cols-2 md:gap-x-12 lg:gap-x-16 list-disc text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
             {highlights.map(({text, url, label}) => {
               const start = label ? text.indexOf(label) : -1;
-              return <li key={text}>{!url ? text : label && start >= 0 ? (
+              return <li key={text} className="ml-5">{!url ? text : label && start >= 0 ? (
                 <>{text.slice(0, start)}<a className="editorial-link" href={url} target="_blank" rel="noopener noreferrer">{label}</a>{text.slice(start + label.length)}</>
               ) : <a className="editorial-link" href={url} target="_blank" rel="noopener noreferrer">{text}</a>}</li>;
             })}
           </ul>
-        </details>
+        </section>
       )}
 
       {(featuredPhoto || collections.length > 0) && (
