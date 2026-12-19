@@ -178,9 +178,11 @@ export default async function PostPage({ params }: Props) {
             <nav aria-label={dict.blog.contents} className="mt-4">
               <details>
                 <summary className="cursor-pointer font-semibold text-sm py-2 w-fit">{dict.blog.contents}</summary>
-                <ol className="mt-1 list-decimal pl-6 text-sm columns-1 sm:columns-2">
+                <ol className="mt-1 list-decimal pl-6 text-sm">
                   {headings.map(({ id, title }) => (
-                    <li key={id} className="break-inside-avoid"><a className="inline-block py-2 hover:underline underline-offset-4" href={`#${id}`}>{title}</a></li>
+                    <li key={id}>
+                      <a className="inline-block py-2 hover:underline underline-offset-4" href={`#${id}`}>{title}</a>
+                    </li>
                   ))}
                 </ol>
               </details>

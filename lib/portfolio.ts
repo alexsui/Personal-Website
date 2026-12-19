@@ -64,8 +64,8 @@ export function selectWriting(posts: LocalizedPost[], locale: Locale) {
 // New posts use their own Markdown headings.
 const sectionLabels: Record<string, Record<Locale, string[]>> = {
   [rankingRevision]: {
-    zh: ['花費為什麼持平？', '點擊之後的轉換', '下一次要優化什麼？'],
-    en: ['Why did spend stay flat?', 'Conversions after the click', 'What should we optimize next?'],
+    zh: ['花費為什麼持平？', '點擊之後的轉換', '點擊、花費與轉換之間的取捨'],
+    en: ['Why did spend stay flat?', 'Conversions after the click', 'Weighing clicks, ad spend, and conversions'],
   },
   [reviewRevision]: {
     zh: ['誰會用這份審查結果？', '長文件的成本與取捨'],
