@@ -3,8 +3,9 @@
 ## Published writing
 
 The homepage and the experience section link to the same two published articles.
-The questions on the homepage are introductions. Article titles and summaries come
-from the current translation. A draft or stale translation is excluded. A change to the
+The homepage, experience page, blog index and article use the same localized title.
+Only the homepage lead is tailored for each featured article.
+A draft or stale translation is excluded. A change to the
 source disables curated copy, extra section headings and artwork for that article
 until the version in `lib/portfolio.ts` has been reviewed.
 
@@ -16,7 +17,8 @@ either version changes. Missing or ambiguous matches are left unstyled.
 
 For an editorial revision, compare the source and the translation, including the
 diagram labels and the distinction between illustrative data and measured results.
-Check the text in `scripts/generate-social.mjs` against both article titles.
+The share cards read titles from the Chinese post files and English translations.
+Keep the Chinese post files in sync with the published source and check the line breaks.
 To regenerate the six static preview images, point `SOCIAL_FONT_DIR` to a folder
 containing Lora-Regular.ttf and NotoSansTC-Medium.ttf and run
 `node scripts/generate-social.mjs`. Normal builds use the committed PNGs.

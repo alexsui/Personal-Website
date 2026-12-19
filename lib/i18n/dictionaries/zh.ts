@@ -36,7 +36,7 @@ const zh: Dictionary = {
     intro: '我在 momo 做廣告推薦的候選召回與排序。之前在 Tenfold AI，我主導法律 AI Agent 的開發，協助公司取得第一批付費客戶。',
     getInTouch: '聯絡我',
     highlights: '重點經歷',
-    readArticle: (title) => `閱讀〈${title}〉`,
+    readArticle: '閱讀全文',
     selectedWriting: '工作筆記選讀',
     viewAll: '查看全部',
     photography: '工作之外 · 攝影',

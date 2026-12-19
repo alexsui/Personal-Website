@@ -40,7 +40,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Ad ranking and business metrics
-  '93b06f5ce1b1811d': {
+  'ab6b01c190a8f4cc': {
     marks: [{
       zh: '新的排序與篩選方式，讓點擊單價較低的廣告更常被選出。',
       en: 'the new ranking and filtering selected ads with a lower cost per click more often.',
@@ -88,7 +88,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Product development
-  c04c3f36fd10bfb0: {
+  e7af2eb1d47ae00a: {
     marks: [{
       zh: '還沒釐清這個版本要先服務誰，以及做到什麼程度才算完成。',
       en: 'we hadn’t yet clarified who this version should serve first, and how far it had to go to count as done.',

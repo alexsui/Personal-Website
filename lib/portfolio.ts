@@ -19,8 +19,8 @@ export function selectHighlights(view: LocalizedProfile | null) {
   );
 }
 
-const rankingRevision = '93b06f5ce1b1811d';
-const reviewRevision = 'c04c3f36fd10bfb0';
+const rankingRevision = 'ab6b01c190a8f4cc';
+const reviewRevision = 'e7af2eb1d47ae00a';
 
 const picks = [
   {
@@ -28,10 +28,6 @@ const picks = [
     revision: rankingRevision,
     company: 'momo',
     card: 'ranking' as const,
-    question: {
-      zh: '點擊次數增加了，\n為什麼廣告花費幾乎沒變？',
-      en: 'Ads got more clicks. Why did advertisers spend about the same?',
-    },
     lead: {
       zh: '我比較了新舊排序選出的廣告，發現新排序較常選到單次點擊成本較低的廣告。',
       en: 'I compared the ads selected by the old and new rankings. The new ranking favored ads that cost less per click.',
@@ -42,10 +38,6 @@ const picks = [
     revision: reviewRevision,
     company: 'Tenfold AI',
     card: 'review' as const,
-    question: {
-      zh: '同樣是請 AI 審閱文件，\n大家想確認的是什麼？',
-      en: '“Can you check this document?” What should the AI look for?',
-    },
     lead: {
       zh: '我和同事拿同一份文件請教幾位專家，才發現有人需要逐段比對內容，有人只想先找出基本錯誤。',
       en: 'My colleagues and I discussed the same document with several experts. Some people wanted a detailed comparison. Others just wanted to catch basic mistakes.',
@@ -67,7 +59,6 @@ export function selectWriting(posts: LocalizedPost[], locale: Locale) {
       slug: post.source.slug,
       title: post.title,
       summary: post.summary,
-      question: feature?.question[locale],
       lead: feature?.lead[locale],
       company: feature?.company,
     };

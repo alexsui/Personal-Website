@@ -41,18 +41,16 @@ export default function PreviewList({ posts, highlights, collections, featuredPh
           <div className="grid md:grid-cols-2 md:gap-12 lg:gap-16 divide-y md:divide-y-0 divide-border dark:divide-border-dark">
             {posts.map((post) => (
               <Link key={post.slug} href={`${home}/blog/${post.slug}`}
-                className="group block py-5 first:pt-1 md:py-5 md:first:pt-5">
+                className="group flex flex-col py-5 first:pt-1 md:py-5 md:first:pt-5">
                 <h3 className="writing-title font-display font-medium text-2xl lg:text-3xl text-balance group-hover:underline underline-offset-4 decoration-1">
-                  {post.question ?? post.title}
+                  {post.title}
                 </h3>
                 <p className="mt-2 text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
                   {post.lead ?? post.summary}
                 </p>
-                {post.question && (
-                  <p className="mt-3 text-sm leading-relaxed text-accent dark:text-accent-dark text-balance">
-                    {dict.home.readArticle(post.title)} <span aria-hidden="true">→</span>
-                  </p>
-                )}
+                <span className="mt-auto pt-3 text-sm leading-relaxed text-accent dark:text-accent-dark">
+                  {dict.home.readArticle} <span aria-hidden="true">→</span>
+                </span>
               </Link>
             ))}
           </div>

@@ -36,7 +36,7 @@ const en = {
     intro: 'I work on ad retrieval and ranking at momo. At Tenfold AI, I led the development of legal AI agents that helped us win our first paying customers.',
     getInTouch: 'Get in touch',
     highlights: 'Highlights',
-    readArticle: (title: string) => `Read “${title}”`,
+    readArticle: 'Read article',
     selectedWriting: 'Selected writing',
     viewAll: 'View all',
     photography: 'Off the clock · Photography',

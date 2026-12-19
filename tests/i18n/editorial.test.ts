@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import matter from 'gray-matter';
 import type { DbPost, DbProfile } from '../../lib/db/types.ts';
 import { localizePost, localizeProfile } from '../../lib/i18n/translations.ts';
 import { readOverlays } from '../../lib/i18n/overlay-store.ts';
@@ -16,7 +17,7 @@ test('selected writing preserves original titles, excludes drafts, and drops cop
   const views = [other, draft, updated].map((p) => localizePost(p, undefined, 'zh')!);
   const entries = selectWriting(views, 'zh');
   assert.deepEqual(entries.map((entry) => entry.slug), [updated.slug, other.slug]);
-  assert.equal(entries[0].question, undefined);
+  assert.equal(entries[0].lead, undefined);
   assert.equal(entries[0].title, updated.title);
   assert.deepEqual(selectWriting(views, 'en'), []);
   assert.equal(localizePost(updated, postOverlay(updated, { sourceHash: '0000000000000000' }), 'en'), null);
@@ -79,6 +80,10 @@ test('the reviewed essays have matching section links and published story titles
       assert.ok(view);
       const [entry] = selectWriting([view], locale);
       assert.equal(entry.title, view.title);
+      if (entry.lead) {
+        const file = locale === 'zh' ? 'content/posts/' + p.slug + '.md' : 'content/i18n/posts/' + p.id + '.en.md';
+        assert.equal(entry.title, matter.read(file).data.title, 'share card title matches ' + entry.slug);
+      }
       if (entry.slug.startsWith('ctr-')) assert.doesNotMatch(entry.lead ?? '', /抽樣|sample/i);
       const data = await renderArticle(view.content, locale, articleLabels(view));
       sections.push(data.headings.map((h) => h.id));

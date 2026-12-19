@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { createElement as h } from 'react';
 import { ImageResponse } from 'next/og.js';
 import sharp from 'sharp';
+import matter from 'gray-matter';
 
 const fontDir = process.env.SOCIAL_FONT_DIR;
 if (!fontDir) throw new Error('Set SOCIAL_FONT_DIR to the folder with Lora-Regular.ttf and NotoSansTC-Medium.ttf');
@@ -22,17 +23,27 @@ const line = '2px solid #d2cbbf';
 const sans = 'NotoSansTC-Medium';
 const row = (style, ...children) => h('div', { style: { display: 'flex', ...style } }, ...children);
 
+const articles = {
+  ranking: {
+    zh: 'content/posts/ctr-improvement-and-business-metrics.md',
+    en: 'content/i18n/posts/2c34541c-03ca-40f4-a48a-1fc141af6ea7.en.md',
+  },
+  review: {
+    zh: 'content/posts/building-product-hardest-part-is-not-tech.md',
+    en: 'content/i18n/posts/aeaf1b78-2076-40b6-beee-7ab0fb800fa8.en.md',
+  },
+};
+
 function card(kind, zh) {
   const home = kind === 'home';
   const ranking = kind === 'ranking';
   const name = zh ? '杜得人' : 'Samuel Toh';
   const label = home ? (zh ? '推薦系統與 AI Agent' : 'Recommendation systems & AI agents') : name;
-  const title = home ? [name] : ranking
-    ? zh ? ['CTR 提升之後，', '我才開始理解商業指標'] : ['It Took a CTR Lift for Me', 'to Understand Business Metrics']
-    : zh ? ['搞清楚問題，', '比解決問題更難'] : ['Figuring Out the Problem', 'Is Harder Than Solving It'];
+  const title = home ? name : matter.read(articles[kind][zh ? 'zh' : 'en']).data.title;
+  const lines = title.split(zh ? /(?<=，)/ : /(?<=[.”]) /);
   const note = home ? (zh ? '機器學習工程師' : 'Machine Learning Engineer')
-    : ranking ? (zh ? 'CTR 相對提升 6.75%，廣告花費卻持平。' : 'CTR rose by 6.75% while ad spend stayed flat.')
-    : (zh ? '文件審閱的需求反覆了三週，我們漏問了什麼？' : 'Three weeks of changing requirements. What did we miss?');
+    : ranking ? (zh ? 'CTR 相對提升 6.75%，平均每次點擊成本下降。' : 'CTR rose by 6.75% while the cost per click fell.')
+    : (zh ? '有人需要逐段比對，有人只想先找出基本錯誤。' : 'Some wanted a detailed comparison. Others just wanted a quick check.');
   return row({
     width: '100%', height: '100%', padding: '60px 78px', background: '#f6f4ef', color: ink,
     flexDirection: 'column', fontFamily: 'Lora-Regular', justifyContent: 'space-between',
@@ -40,9 +51,9 @@ function card(kind, zh) {
     row({ justifyContent: 'space-between', alignItems: 'center', fontSize: 28, paddingBottom: 24, borderBottom: line },
       row({ fontFamily: sans, color: '#525e51' }, label), 'samueltoh.dev'),
     row({ alignItems: 'center', justifyContent: 'space-between', flexGrow: 1 },
-      row({ flexDirection: 'column', fontSize: home ? 105 : zh ? 78 : 64, lineHeight: 1.22, fontFamily: zh ? sans : 'Lora-Regular' },
-        ...title.map((s) => row({}, s)),
-        row({ fontSize: home ? 41 : 34, lineHeight: 1.45, marginTop: 30, color: accent,
+      row({ flexDirection: 'column', fontSize: home ? 105 : zh ? 78 : ranking ? 48 : 60, lineHeight: 1.22, fontFamily: zh ? sans : 'Lora-Regular' },
+        ...lines.map((s) => row({}, s)),
+        row({ fontSize: home ? 41 : !zh && !ranking ? 29 : 34, lineHeight: 1.45, marginTop: 30, color: accent,
           paddingLeft: home ? 0 : 24, borderLeft: home ? 'none' : '4px solid ' + accent,
         }, note)),
       home && h('img', { src: 'data:image/jpeg;base64,' + portrait.toString('base64'),

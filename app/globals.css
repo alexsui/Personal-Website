@@ -281,7 +281,7 @@ h1, h2, h3, h4, h5, h6 {
 .home-intro h1 { font-size: clamp(1.8rem, 9.35vw, 3.6rem); line-height: 1.1; }
 .home-portrait { width: 100%; aspect-ratio: 1; height: auto; }
 .editorial-link { @apply text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/30 hover:decoration-current; }
-:lang(zh-Hant).writing-title { line-height: 1.45; white-space: pre-line; }
+:lang(zh-Hant).writing-title { line-height: 1.45; }
 [id] { scroll-margin-block-start: 5.5rem; }
 @media (min-width: 768px) {
   .home-intro { grid-template-columns: minmax(0, 1fr) 12rem; column-gap: 4rem; }
