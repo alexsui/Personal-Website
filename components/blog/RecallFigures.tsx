@@ -7,7 +7,6 @@ import styles from './RecallFigures.module.css';
 
 const copy = {
   zh: {
-    example: '示意情境',
     candidates: '同一盞露營燈，還能推薦什麼？',
     context: '目前在看充電露營燈，最近也看過帳篷和睡墊。',
     options: ['只用語意召回', '加入 U2I 召回'],
@@ -41,7 +40,6 @@ const copy = {
     outcomesNote: '我把曝光次數也納入比較。這個例子中，曝光次數增加一倍，即使點擊率從 5% 降到 4%，總點擊次數仍多了 12 次。',
   },
   en: {
-    example: 'Illustrative example',
     candidates: 'Same camping lantern. What else might this shopper need?',
     context: 'Viewing a rechargeable lantern after browsing tents and sleeping pads.',
     options: ['Semantic retrieval only', 'Add U2I retrieval'],
@@ -77,12 +75,12 @@ const copy = {
 };
 
 function Figure({ title, caption, note, children }: {
-  title: string; caption: string; note: string; children: ReactNode;
+  title: string; caption?: string; note: string; children: ReactNode;
 }) {
   return (
     <figure className="editorial-figure" aria-label={title}>
-      <p className="figure-title">{title}</p>
-      <p className="figure-source">{caption}</p>
+      <p className={caption ? 'figure-title' : 'figure-title mb-5'}>{title}</p>
+      {caption && <p className="figure-source">{caption}</p>}
       {children}
       <FigureNote>{note}</FigureNote>
     </figure>
@@ -94,7 +92,7 @@ export function RecallCandidates({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const products = personalized ? t.gear : t.lamps;
   return (
-    <Figure title={t.candidates} caption={t.example + ' · ' + t.context} note={t.observations[Number(personalized)]}>
+    <Figure title={t.candidates} caption={t.context} note={t.observations[Number(personalized)]}>
       <div role="group" aria-label={t.source} className={styles.options}>
         {t.options.map((label, i) => (
           <button key={label} type="button" aria-pressed={personalized === Boolean(i)}
@@ -115,7 +113,7 @@ export function RecallCandidates({ locale }: { locale: Locale }) {
 export function RecallTraining({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
-    <Figure title={t.training} caption={t.example} note={t.trainingNote}>
+    <Figure title={t.training} note={t.trainingNote}>
       <div className={styles.training}>
         <div>
           <p>{t.history}</p>
