@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import type { DbPost } from '../../lib/db/types.ts';
-import { localizePost } from '../../lib/i18n/translations.ts';
+import type { DbPost, DbProfile } from '../../lib/db/types.ts';
+import { localizePost, localizeProfile } from '../../lib/i18n/translations.ts';
 import { readOverlays } from '../../lib/i18n/overlay-store.ts';
-import { articleLabels, selectWriting } from '../../lib/portfolio.ts';
+import { articleLabels, selectHighlights, selectWriting } from '../../lib/portfolio.ts';
 import { renderArticle } from '../../lib/markdown.ts';
 import { createPageMetadata, socialImage } from '../../lib/seo.ts';
 import { post, postOverlay } from './fixtures.ts';
@@ -48,6 +48,26 @@ test('both languages have correctly sized share previews, custom covers take pri
 });
 
 const snapshotFile = process.env.I18N_SNAPSHOT;
+test('homepage distinguishes ranking and retrieval results and preserves profile links', { skip: !snapshotFile }, () => {
+  const { profile } = JSON.parse(fs.readFileSync(snapshotFile!, 'utf8'));
+  const source: DbProfile = Array.isArray(profile) ? profile[0] : profile;
+  const overlay = readOverlays().profile;
+  assert.deepEqual(selectHighlights(null), []);
+  for (const locale of ['zh', 'en'] as const) {
+    const view = localizeProfile(source, overlay, locale);
+    assert.ok(view);
+    const items = selectHighlights(view);
+    assert.deepEqual(items.map(({ label, url }) => [label, url]), view.highlights.map(({ label, url }) => [label, url]));
+    assert.deepEqual(items.filter(h => h.label !== 'momo'), view.highlights.filter(h => h.label !== 'momo'));
+    const text = items.find(h => h.label === 'momo')?.text ?? '';
+    assert.match(text, locale === 'zh'
+      ? /兩次 A\/B.*排序模型.*CTR.*6\.75%.*召回.*篩選.*每人平均廣告花費/
+      : /ranking model.*CTR by 6\.75%.*separate A\/B.*retrieval and filtering.*ad spend per user/);
+  }
+  const updated = localizeProfile({ ...source, highlights: [{ label: 'momo', text: 'Updated work' }] }, overlay, 'en');
+  assert.equal(selectHighlights(updated)[0].text, 'Updated work');
+});
+
 test('the reviewed essays have matching section links and published story titles', { skip: !snapshotFile }, async () => {
   const posts: DbPost[] = JSON.parse(fs.readFileSync(snapshotFile!, 'utf8')).posts;
   const { posts: overlays } = readOverlays();

@@ -1,4 +1,4 @@
-import { selectWriting } from '@/lib/portfolio';
+import { selectHighlights, selectWriting } from '@/lib/portfolio';
 import Hero from '@/components/layout/Hero';
 import PreviewList from '@/components/blog/PreviewList';
 import TranslationNotice from '@/components/admin/TranslationNotice';
@@ -112,7 +112,7 @@ export default async function HomePage({ params }: { params: LangParams }) {
         dict={dict}
         adminNotice={dbProfile && <TranslationNotice notice={translationNotice('profile', dbProfile, overlays.profile)} />}
       />
-      <PreviewList posts={writing} highlights={view?.highlights ?? []} collections={collectionPreviews}
+      <PreviewList posts={writing} highlights={selectHighlights(view)} collections={collectionPreviews}
         featuredPhoto={featuredPhoto} locale={locale} dict={dict} />
     </>
   );
