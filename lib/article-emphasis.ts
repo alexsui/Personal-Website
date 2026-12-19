@@ -52,7 +52,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Recommendation retrieval
-  b29724290f71e9e8: {
+  '1b278351b5cfd3b1': {
     marks: [
       {
         zh: '最後選模型時，我仍會回到召回評估，看它能補回多少目標商品。',
@@ -76,10 +76,14 @@ const selections: Record<string, Selection> = {
         zh: '實驗組的每人平均廣告花費顯著高於對照組',
         en: 'ad spend per user was significantly higher in the treatment group than in the control group',
       },
+      {
+        zh: '每個候選商品來自哪條召回通道',
+        en: 'which retrieval channel each candidate came from',
+      },
     ],
     closing: {
-      zh: '下次做類似專案，我會更早準備好候選來源、預測與曝光結果的對照，也會先用小流量觀察新候選通過排序後的表現，再決定怎麼放大配額。',
-      en: 'Next time I work on a similar project, I’ll prepare the mapping between candidate sources, predictions, and impression outcomes earlier, and first use a small amount of traffic to observe how new candidates perform after ranking before deciding how to scale up their quota.',
+      zh: '我會把預測點擊率相近的商品放在一起比較，等各通道的實際點擊率也接近了，再逐步放量。',
+      en: 'I’ll compare products with similar predicted click-through rates and increase traffic gradually once their actual click-through rates are also similar across channels.',
     },
   },
 
