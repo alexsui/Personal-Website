@@ -27,6 +27,7 @@ export async function createPostAction(formData: {
     draft: true,
   });
   revalidateLocalized('/blog');
+  revalidateLocalized('/about');
   revalidatePath('/sitemap.xml');
   revalidateLocalized('/');
   return post;
@@ -51,6 +52,7 @@ export async function updatePostAction(
   }
   const post = await updatePost(id, updates);
   revalidateLocalized('/blog');
+  revalidateLocalized('/about');
   revalidatePath('/sitemap.xml');
   revalidateLocalized(`/blog/${post.slug}`);
   revalidateLocalized('/');
@@ -61,6 +63,7 @@ export async function deletePostAction(id: string, slug: string) {
   await requireAuth();
   await deletePost(id);
   revalidateLocalized('/blog');
+  revalidateLocalized('/about');
   revalidatePath('/sitemap.xml');
   revalidateLocalized(`/blog/${slug}`);
   revalidateLocalized('/');
@@ -70,6 +73,7 @@ export async function toggleDraftAction(id: string, slug: string, draft: boolean
   await requireAuth();
   await updatePost(id, { draft });
   revalidateLocalized('/blog');
+  revalidateLocalized('/about');
   revalidatePath('/sitemap.xml');
   revalidateLocalized(`/blog/${slug}`);
   revalidateLocalized('/');

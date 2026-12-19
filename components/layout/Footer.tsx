@@ -1,3 +1,4 @@
+import { mfaRequired } from '@/lib/auth';
 import Link from 'next/link';
 import AdminTrigger from '@/components/admin/AdminTrigger';
 import { getProfile } from '@/lib/db/profile';
@@ -38,7 +39,7 @@ export default async function Footer() {
       <div className="h-px bg-border dark:bg-border-dark" />
       <div className="container py-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <AdminTrigger name={name} chineseName={chineseName} />
+          <AdminTrigger mfaRequired={mfaRequired} name={name} chineseName={chineseName} />
 
           <div className="flex items-center gap-3">
             {socialLinks.map((link) => (

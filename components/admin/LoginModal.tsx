@@ -1,13 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { signIn, signOut, useSession } from 'next-auth/react';
 
-export default function LoginModal() {
+export default function LoginModal({ mfaRequired }: { mfaRequired: boolean }) {
+  const router = useRouter();
   const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,17 +37,20 @@ export default function LoginModal() {
     const result = await signIn('credentials', {
       email,
       password,
+      otp,
       redirect: false,
-    });
+    }).catch(() => null);
+    setOtp('');
 
     setLoading(false);
 
-    if (result?.error) {
+    if (!result?.ok || result.error) {
       setError('Invalid credentials');
     } else {
       setOpen(false);
       setEmail('');
       setPassword('');
+      router.refresh();
     }
   }
 
@@ -80,6 +86,8 @@ export default function LoginModal() {
             </label>
             <input
               type="email"
+              autoComplete="username"
+              aria-label="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="input w-full mb-4"
@@ -91,12 +99,29 @@ export default function LoginModal() {
             </label>
             <input
               type="password"
+              autoComplete="current-password"
+              aria-label="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="input w-full mb-6"
               required
             />
 
+            {mfaRequired && (
+              <label className="block text-sm text-ink-secondary dark:text-ink-dark-secondary">
+                Authenticator code
+                <input
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  value={otp}
+                  onChange={(event) => setOtp(event.target.value)}
+                  className="input w-full mt-1 mb-5"
+                />
+              </label>
+            )}
             <div className="flex gap-3">
               <button
                 type="submit"

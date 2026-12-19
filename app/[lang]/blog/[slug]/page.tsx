@@ -1,14 +1,15 @@
-import { getPostBySlug, getAllPostSlugs } from '@/lib/db/posts';
+import { getPosts, getPostBySlug, getAllPostSlugs } from '@/lib/db/posts';
 import { getPostCategory } from '@/lib/blog-categories';
 import { getSession } from '@/lib/auth';
-import { mdToHtml } from '@/lib/markdown';
+import { articleLabels, featureFor } from '@/lib/portfolio';
+import { renderArticle } from '@/lib/markdown';
 import PostBody from '@/components/blog/PostBody';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EditPostButton from '@/components/admin/EditPostButton';
 import TranslationNotice from '@/components/admin/TranslationNotice';
 import TranslationUnavailable from '@/components/i18n/TranslationUnavailable';
-import { createPageMetadata, createPersonStructuredData, localeUrl, SITE_URL, unavailableMetadata } from '@/lib/seo';
+import { createPageMetadata, createPersonStructuredData, localeUrl, socialImage, SITE_URL, unavailableMetadata } from '@/lib/seo';
 import { getProfile } from '@/lib/db/profile';
 import StructuredData from '@/components/StructuredData';
 import { htmlLang } from '@/lib/i18n/config';
@@ -48,7 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${post.slug}`,
     available: postLocales(post, getOverlays()),
     siteName: dict.siteName,
-    image: post.cover_url ?? undefined,
+    image: post.cover_url || undefined,
+    card: featureFor(view)?.card,
     article: { publishedTime: post.date, modifiedTime: post.updated_at },
   });
 }
@@ -76,16 +78,22 @@ export default async function PostPage({ params }: Props) {
         href={`/${sourceLocale}/blog/${post.slug}`}
         original={sourceLocale}
       >
-        <TranslationNotice notice={translationNotice('post', post, overlay)} />
+        {session && <TranslationNotice notice={translationNotice('post', post, overlay)} />}
       </TranslationUnavailable>
     );
   }
 
-  const [html, profile] = await Promise.all([
-    mdToHtml(view.content, locale),
+  const [{ html, headings, minutes }, profile, published] = await Promise.all([
+    renderArticle(view.content, locale, articleLabels(view)),
     getProfile().catch(() => null),
+    getPosts().catch(() => []),
   ]);
   const category = getPostCategory(post.tags ?? []);
+  const otherPosts = published.flatMap((p) => p.id === post.id ? [] :
+    localizePost(p, overlays.posts.get(p.id), locale) ?? []);
+  const nextPost = otherPosts.find((p) =>
+    category && category.id === getPostCategory(p.source.tags ?? [])?.id
+  ) ?? otherPosts[0];
   const url = localeUrl(locale, `/blog/${post.slug}`);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -102,18 +110,18 @@ export default async function PostPage({ params }: Props) {
       ? { translationOfWork: { '@id': `${localeUrl(sourceLocale, `/blog/${post.slug}`)}#article` } }
       : {}),
     author: createPersonStructuredData(profile),
-    ...(post.cover_url ? { image: new URL(post.cover_url, SITE_URL).toString() } : {}),
+    image: post.cover_url ? new URL(post.cover_url, SITE_URL).toString() : socialImage(locale, featureFor(view)?.card),
   };
   const authorName = locale === 'zh' ? profile?.chinese_name ?? '杜得人' : profile?.name ?? 'Samuel Toh';
 
   return (
-    <div className="container py-16 animate-fade-in">
+    <div className="container py-8 md:py-14 animate-fade-in">
       {!post.draft && <StructuredData data={jsonLd} />}
       <article className="max-w-3xl mx-auto">
         {/* Back link */}
         <Link
           href={`/${locale}/blog`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors mb-6"
         >
           <svg
             className="w-4 h-4"
@@ -133,18 +141,19 @@ export default async function PostPage({ params }: Props) {
         </Link>
 
         {/* Article header */}
-        <header className="mb-12">
+        <header className="mb-7">
           <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
             <time dateTime={post.date} className="section-label">
               {formatDate(post.date, locale, 'full')}
             </time>
+            <span className="text-sm text-ink-muted">{dict.blog.readingTime(minutes)}</span>
             <span className="text-sm text-ink-muted">
               {dict.blog.by}{locale === 'zh' ? '：' : ' '}
               <Link href={`/${locale}/about`} rel="author" className="underline underline-offset-4">{authorName}</Link>
             </span>
           </p>
           <div className="flex items-start gap-3">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-medium text-ink dark:text-ink-dark mb-5 leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-medium text-ink dark:text-ink-dark mb-5 leading-snug sm:leading-tight text-balance">
               {view.title}
             </h1>
             {post.draft && (
@@ -152,9 +161,10 @@ export default async function PostPage({ params }: Props) {
                 Draft
               </span>
             )}
-            <EditPostButton post={post} sourceLocale={sourceLocale} />
+            {session && <EditPostButton post={post} sourceLocale={sourceLocale} />}
           </div>
-          <TranslationNotice notice={translationNotice('post', post, overlay)} />
+          {session && <TranslationNotice notice={translationNotice('post', post, overlay)} />}
+          <p className="text-lg leading-relaxed text-ink-secondary dark:text-ink-dark-secondary mb-3">{view.summary}</p>
           {category && (
             <Link
               href={`/${locale}/blog?category=${category.id}`}
@@ -163,6 +173,18 @@ export default async function PostPage({ params }: Props) {
               {category.label[locale]}
             </Link>
           )}
+          {headings.length > 1 && (
+            <nav aria-label={dict.blog.contents} className="mt-4">
+              <details>
+                <summary className="cursor-pointer font-semibold text-sm py-2 w-fit">{dict.blog.contents}</summary>
+                <ol className="mt-1 list-decimal pl-6 text-sm columns-1 sm:columns-2">
+                  {headings.map(({ id, title }) => (
+                    <li key={id} className="break-inside-avoid"><a className="inline-block py-2 hover:underline underline-offset-4" href={`#${id}`}>{title}</a></li>
+                  ))}
+                </ol>
+              </details>
+            </nav>
+          )}
         </header>
 
         {/* Divider */}
@@ -170,6 +192,18 @@ export default async function PostPage({ params }: Props) {
 
         {/* Article content */}
         <PostBody html={html} locale={locale} />
+        <footer className="mt-14 border-t border-border dark:border-border-dark pt-8">
+          {nextPost && (
+            <>
+              <h2 className="section-label mb-2">{dict.blog.more}</h2>
+              <Link className="font-display text-2xl hover:underline underline-offset-4" href={`/${locale}/blog/${nextPost.source.slug}`}>{nextPost.title} →</Link>
+            </>
+          )}
+          <div className="flex flex-wrap gap-x-6 mt-6 text-sm underline underline-offset-4">
+            <Link className="py-2" href={`/${locale}/about#experience`}>{dict.home.aboutMe}</Link>
+            <Link className="py-2" href={`/${locale}/contact`}>{dict.blog.contact}</Link>
+          </div>
+        </footer>
       </article>
     </div>
   );

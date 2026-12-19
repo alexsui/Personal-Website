@@ -1,3 +1,4 @@
+import { photoAlt } from '@/lib/i18n/photo-alt';
 import { getCollectionBySlug, getAllCollectionSlugs } from '@/lib/db/collections';
 import { getPhotosByCollection, getPhotoUrl } from '@/lib/db/photos';
 import Link from 'next/link';
@@ -73,7 +74,6 @@ export default async function CollectionPage({ params }: Props) {
   const photoData = photos.map((p) => ({
     id: p.id,
     url: getPhotoUrl(p),
-    storagePath: p.storage_path,
   }));
 
   return (
@@ -102,8 +102,10 @@ export default async function CollectionPage({ params }: Props) {
 
       {/* Header */}
       <div className="max-w-3xl mb-12">
-        <p className="text-xs font-medium uppercase tracking-label text-ink-muted mb-4">
-          {collection.location} · <time dateTime={source.date}>{formatDateRange(source.date, source.end_date, locale)}</time> · {dict.gallery.photos(photoData.length)}
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-ink-muted mb-4">
+          <span>{collection.location}</span>
+          <time className="whitespace-nowrap" dateTime={source.date}>{formatDateRange(source.date, source.end_date, locale)}</time>
+          <span className="whitespace-nowrap">{dict.gallery.photos(photoData.length)}</span>
         </p>
         <div className="flex items-center">
           <h1 className="text-4xl sm:text-5xl font-display font-medium text-ink dark:text-ink-dark">
@@ -125,7 +127,7 @@ export default async function CollectionPage({ params }: Props) {
 
       {/* Photo grid — masonry */}
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-        {photoData.map((photo) => (
+        {photoData.map((photo, index) => (
           <div
             key={photo.id}
             className="break-inside-avoid overflow-hidden rounded-xl"
@@ -133,8 +135,7 @@ export default async function CollectionPage({ params }: Props) {
             <DeletablePhoto
               id={photo.id}
               url={photo.url}
-              storagePath={photo.storagePath}
-              alt={collection.title}
+              alt={photoAlt(photo.id, locale, dict.gallery.photoAlt(collection.title, index + 1, photoData.length))}
               collectionSlug={source.slug}
             />
           </div>

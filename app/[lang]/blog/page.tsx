@@ -4,7 +4,6 @@ import { getPosts } from '@/lib/db/posts';
 import { blogCategories, getBlogCategory, getPostCategory } from '@/lib/blog-categories';
 import Link from 'next/link';
 import { getSession } from '@/lib/auth';
-import AuthGate from '@/components/admin/AuthGate';
 import NewPostButton from '@/components/admin/NewPostButton';
 import EditPostButton from '@/components/admin/EditPostButton';
 import TranslationNotice from '@/components/admin/TranslationNotice';
@@ -71,11 +70,7 @@ export default async function BlogIndex({
         <p className="text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
           {dict.blog.intro}
         </p>
-        <AuthGate>
-          <div className="mt-4">
-            <NewPostButton />
-          </div>
-        </AuthGate>
+        {session && <div className="mt-4"><NewPostButton /></div>}
       </div>
 
       <nav aria-label={dict.blog.categories} className="mb-10 flex flex-wrap gap-x-6 sm:gap-x-7 gap-y-1 items-center border-b border-border dark:border-border-dark">
@@ -132,11 +127,11 @@ export default async function BlogIndex({
           <div key={p.source.slug} className="py-8 first:pt-0 last:pb-0 flex items-start gap-3">
             <div className="flex-1 min-w-0">
               <PostCard post={p} locale={locale} />
-              {locale === p.sourceLocale && (
+              {session && locale === p.sourceLocale && (
                 <TranslationNotice notice={translationNotice('post', p.source, overlays.posts.get(p.source.id))} />
               )}
             </div>
-            <EditPostButton post={p.source} sourceLocale={sourceLocaleOf('post', overlays.posts.get(p.source.id))} />
+            {session && <EditPostButton post={p.source} sourceLocale={sourceLocaleOf('post', overlays.posts.get(p.source.id))} />}
           </div>
         ))}
       </div>

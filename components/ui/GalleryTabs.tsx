@@ -24,8 +24,8 @@ type Collection = {
 type Props = {
   locale: Locale;
   collections: Collection[];
-  moments: Array<{ id: string; url: string; storagePath: string }>;
-  labels: { albums: string; moments: string; momentAlt: string; noAlbums: string; noMoments: string };
+  moments: Array<{ id: string; url: string; alt: string }>;
+  labels: { albums: string; moments: string; noAlbums: string; noMoments: string };
 };
 
 export default function GalleryTabs({ locale, collections, moments, labels }: Props) {
@@ -85,7 +85,7 @@ export default function GalleryTabs({ locale, collections, moments, labels }: Pr
                       <h2 className="font-display text-3xl font-medium text-ink dark:text-ink-dark group-hover:opacity-60 transition-opacity mb-2">
                         {collection.title}
                       </h2>
-                      <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-label text-ink-muted mb-3">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide text-ink-muted mb-3 [&>span]:whitespace-nowrap [&>time]:whitespace-nowrap">
                         <span>{collection.location}</span>
                         <span className="w-1 h-1 rounded-full bg-ink-muted" />
                         <time dateTime={collection.dateTime}>
@@ -128,8 +128,7 @@ export default function GalleryTabs({ locale, collections, moments, labels }: Pr
                   <DeletablePhoto
                     id={moment.id}
                     url={moment.url}
-                    storagePath={moment.storagePath}
-                    alt={labels.momentAlt}
+                    alt={moment.alt}
                   />
                 </div>
               ))}

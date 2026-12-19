@@ -1,9 +1,10 @@
+import { selectWriting } from '@/lib/portfolio';
 import Hero from '@/components/layout/Hero';
 import PreviewList from '@/components/blog/PreviewList';
 import TranslationNotice from '@/components/admin/TranslationNotice';
 import { getPosts } from '@/lib/db/posts';
 import { getCollections } from '@/lib/db/collections';
-import { getPhotosByCollection, getPhotoUrl, getCollectionPhotoCount, getPhotoById } from '@/lib/db/photos';
+import { getPhotosByCollection, getPhotoUrl, getPhotoById } from '@/lib/db/photos';
 import { getProfile } from '@/lib/db/profile';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getOverlays } from '@/lib/i18n/overlay-store';
@@ -57,10 +58,10 @@ export default async function HomePage({ params }: { params: LangParams }) {
     getPhotoById('61855eb8-95e2-43a6-b894-e9fabb402d96'),
   ]);
 
-  const latestPosts = posts
+  const translatedPosts = posts
     .map((post) => localizePost(post, overlays.posts.get(post.id), locale))
-    .filter((post): post is LocalizedPost => post !== null)
-    .slice(0, 2);
+    .filter((post): post is LocalizedPost => post !== null);
+  const writing = selectWriting(translatedPosts, locale);
   const localizedCollections = collections
     .map((collection) => localizeCollection(collection, overlays.collections.get(collection.id), locale))
     .filter((collection): collection is LocalizedCollection => collection !== null);
@@ -78,10 +79,7 @@ export default async function HomePage({ params }: { params: LangParams }) {
   // Resolve cover URLs and photo counts for each collection
   const collectionPreviews = await Promise.all(
     previewCollections.map(async (c) => {
-      const [photos, photoCount] = await Promise.all([
-        getPhotosByCollection(c.source.id),
-        getCollectionPhotoCount(c.source.id),
-      ]);
+      const photos = await getPhotosByCollection(c.source.id);
 
       // Use the cover photo if set, otherwise use the first photo
       const coverPhoto = c.source.cover_photo_id
@@ -97,7 +95,7 @@ export default async function HomePage({ params }: { params: LangParams }) {
         title: c.title,
         location: c.location,
         coverUrl,
-        photoCount,
+        photoCount: photos.length,
       };
     })
   );
@@ -114,10 +112,8 @@ export default async function HomePage({ params }: { params: LangParams }) {
         dict={dict}
         adminNotice={dbProfile && <TranslationNotice notice={translationNotice('profile', dbProfile, overlays.profile)} />}
       />
-      <div className="h-px bg-border dark:bg-border-dark" />
-      <section className="container py-20">
-        <PreviewList posts={latestPosts} collections={collectionPreviews} featuredPhoto={featuredPhoto} locale={locale} dict={dict} />
-      </section>
+      <PreviewList posts={writing} highlights={view?.highlights ?? []} collections={collectionPreviews}
+        featuredPhoto={featuredPhoto} locale={locale} dict={dict} />
     </>
   );
 }

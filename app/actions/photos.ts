@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { revalidateLocalized } from '@/lib/i18n/revalidate';
 import { requireAuth } from '@/lib/auth';
-import { createPhoto, deletePhoto, reorderPhotos } from '@/lib/db/photos';
+import { createPhoto, deletePhoto, getPhotoById, reorderPhotos } from '@/lib/db/photos';
 import { deleteFile } from '@/lib/storage';
 
 export async function createPhotoAction(photo: {
@@ -27,11 +27,12 @@ export async function createPhotoAction(photo: {
 
 export async function deletePhotoAction(
   id: string,
-  storagePath: string,
   collectionSlug?: string
 ) {
   await requireAuth();
-  await deleteFile('gallery', storagePath);
+  const photo = await getPhotoById(id);
+  if (!photo) throw new Error('Photo not found');
+  await deleteFile('gallery', photo.storage_path);
   const deletedCoverPhoto = await deletePhoto(id);
   if (deletedCoverPhoto) revalidatePath('/sitemap.xml');
   revalidateLocalized('/projects');

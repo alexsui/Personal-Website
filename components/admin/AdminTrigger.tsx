@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import { signIn, signOut, useSession } from 'next-auth/react';
 
@@ -8,11 +9,13 @@ const TAP_COUNT = 5;
 const TAP_TIMEOUT = 2000; // 2 seconds to complete all taps
 
 type Props = {
+  mfaRequired: boolean;
   name?: string;
   chineseName?: string | null;
 };
 
-export default function AdminTrigger({ name = 'Samuel Toh', chineseName }: Props) {
+export default function AdminTrigger({ name = 'Samuel Toh', chineseName, mfaRequired }: Props) {
+  const router = useRouter();
   const { data: session } = useSession();
   const tapCount = useRef(0);
   const tapTimer = useRef<NodeJS.Timeout | null>(null);
@@ -21,6 +24,7 @@ export default function AdminTrigger({ name = 'Samuel Toh', chineseName }: Props
   // Login modal state
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
+  const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -53,17 +57,20 @@ export default function AdminTrigger({ name = 'Samuel Toh', chineseName }: Props
     const result = await signIn('credentials', {
       email,
       password,
+      otp,
       redirect: false,
-    });
+    }).catch(() => null);
+    setOtp('');
 
     setLoading(false);
 
-    if (result?.error) {
+    if (!result?.ok || result.error) {
       setError('Invalid credentials');
     } else {
       setOpen(false);
       setEmail('');
       setPassword('');
+      router.refresh();
     }
   }
 
@@ -102,6 +109,8 @@ export default function AdminTrigger({ name = 'Samuel Toh', chineseName }: Props
             </label>
             <input
               type="email"
+              autoComplete="username"
+              aria-label="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="input w-full mb-4"
@@ -113,12 +122,29 @@ export default function AdminTrigger({ name = 'Samuel Toh', chineseName }: Props
             </label>
             <input
               type="password"
+              autoComplete="current-password"
+              aria-label="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="input w-full mb-6"
               required
             />
 
+            {mfaRequired && (
+              <label className="block text-sm text-ink-secondary dark:text-ink-dark-secondary">
+                Authenticator code
+                <input
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  value={otp}
+                  onChange={(event) => setOtp(event.target.value)}
+                  className="input w-full mt-1 mb-5"
+                />
+              </label>
+            )}
             <div className="flex gap-3">
               <button
                 type="submit"

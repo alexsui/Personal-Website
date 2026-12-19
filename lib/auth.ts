@@ -1,94 +1,62 @@
 import { NextAuthOptions, getServerSession } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
+import { isIP } from 'node:net';
+import { getAdminClient } from './db/client';
+import { authenticateAdmin, createLocalLimiter, loginKey, type Reserve } from './login-guard';
 
-// Rate limiting: max 5 failed attempts per IP per 15 minutes
-const LOGIN_MAX_ATTEMPTS = 5;
-const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const localLimiter = createLocalLimiter();
+const totpSecret = process.env.ADMIN_TOTP_SECRET;
+export const mfaRequired = Boolean(totpSecret) || process.env.ADMIN_REQUIRE_MFA === 'true';
+const shared = mfaRequired || process.env.ADMIN_SHARED_LIMITS === 'true';
+const secret = process.env.NEXTAUTH_SECRET;
 
-const failedAttempts = new Map<string, { count: number; firstAttempt: number }>();
-
-function isRateLimited(key: string): boolean {
-  const now = Date.now();
-  const record = failedAttempts.get(key);
-
-  if (!record) return false;
-
-  // Window expired — reset
-  if (now - record.firstAttempt > LOGIN_WINDOW_MS) {
-    failedAttempts.delete(key);
-    return false;
-  }
-
-  return record.count >= LOGIN_MAX_ATTEMPTS;
-}
-
-function recordFailedAttempt(key: string): void {
-  const now = Date.now();
-  const record = failedAttempts.get(key);
-
-  if (!record || now - record.firstAttempt > LOGIN_WINDOW_MS) {
-    failedAttempts.set(key, { count: 1, firstAttempt: now });
-  } else {
-    record.count++;
-  }
-}
-
-function clearAttempts(key: string): void {
-  failedAttempts.delete(key);
-}
+const sharedLimiter: Reserve = async (key, maxAttempts) => {
+  if (!secret) return false;
+  const { data, error } = await getAdminClient().rpc('consume_admin_attempt', {
+    key_hash_input: loginKey(secret, key),
+    max_attempts: maxAttempts,
+  });
+  return !error && data === true;
+};
 
 export const authOptions: NextAuthOptions = {
+  // Sign out existing password-only sessions on MFA enrollment or key rotation.
+  ...(mfaRequired && secret ? { secret: loginKey(secret, 'mfa:' + (totpSecret ?? 'missing')) } : {}),
   providers: [
     CredentialsProvider({
       name: 'Admin Login',
       credentials: {
         email: { label: 'Email', type: 'email' },
         password: { label: 'Password', type: 'password' },
+        otp: { label: 'Authenticator code', type: 'text' },
       },
       async authorize(credentials, req) {
-        // Rate limit by IP or email
-        const ip = (req?.headers?.['x-forwarded-for'] as string)?.split(',')[0]?.trim()
-          || (req?.headers?.['x-real-ip'] as string)
-          || 'unknown';
-        const rateLimitKey = `login:${ip}`;
-
-        if (isRateLimited(rateLimitKey)) {
-          return null; // Silently reject — attacker gets same "invalid credentials" response
-        }
-
-        if (!credentials?.email || !credentials?.password) return null;
-
         const adminEmail = process.env.ADMIN_EMAIL;
         const rawHash = process.env.ADMIN_PASSWORD_HASH;
+        if (!adminEmail || !rawHash || (mfaRequired && (!totpSecret || !secret))) return null;
+        if (typeof credentials?.email !== 'string' || typeof credentials.password !== 'string' ||
+            !credentials.password || credentials.password.length > 1024) return null;
 
-        if (!adminEmail || !rawHash) return null;
-        if (credentials.email !== adminEmail) {
-          recordFailedAttempt(rateLimitKey);
-          return null;
-        }
-
-        // Hash is stored as base64 on Vercel to avoid $ expansion issues
-        const adminPasswordHash = rawHash.startsWith('$2')
-          ? rawHash
-          : Buffer.from(rawHash, 'base64').toString('utf-8');
-
-        const valid = await bcrypt.compare(credentials.password, adminPasswordHash);
-        if (!valid) {
-          recordFailedAttempt(rateLimitKey);
-          return null;
-        }
-
-        // Success — clear failed attempts
-        clearAttempts(rateLimitKey);
-        return { id: '1', email: adminEmail, name: 'Admin' };
+        // The hosting proxy must overwrite these headers. The account limit is
+        // independent of all IP headers.
+        const forwarded = req.headers?.['x-forwarded-for'] ?? req.headers?.['x-real-ip'];
+        const source = typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '';
+        const hash = rawHash.startsWith('$2') ? rawHash : Buffer.from(rawHash, 'base64').toString('utf8');
+        const valid = await authenticateAdmin({
+          ip: isIP(source) ? source : 'unknown',
+          emailMatches: credentials.email === adminEmail,
+          checkPassword: () => bcrypt.compare(credentials.password, hash),
+          otp: credentials.otp,
+          totpSecret,
+          reserve: shared ? sharedLimiter : localLimiter,
+        });
+        return valid ? { id: '1', email: adminEmail, name: 'Admin' } : null;
       },
     }),
   ],
   session: { strategy: 'jwt' },
-  pages: {
-    signIn: '/', // We use a custom modal, not a sign-in page
-  },
+  pages: { signIn: '/' },
 };
 
 export async function getSession() {

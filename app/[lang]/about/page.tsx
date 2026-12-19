@@ -1,3 +1,5 @@
+import { getPosts } from '@/lib/db/posts';
+import { selectWriting } from '@/lib/portfolio';
 import { getAboutSections } from '@/lib/db/about';
 import { getProfile } from '@/lib/db/profile';
 import AuthGate from '@/components/admin/AuthGate';
@@ -13,7 +15,7 @@ import { htmlLang, otherLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getOverlays } from '@/lib/i18n/overlay-store';
 import { aboutLocales } from '@/lib/i18n/availability';
-import { localizeAbout, translationNotice, type LocalizedAboutSection } from '@/lib/i18n/translations';
+import { localizeAbout, localizePost, translationNotice, type LocalizedAboutSection } from '@/lib/i18n/translations';
 import { resolveLocale, type LangParams } from '@/lib/i18n/route';
 import type { Metadata } from 'next';
 
@@ -55,7 +57,10 @@ export default async function AboutPage({ params }: { params: LangParams }) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
   const overlays = getOverlays();
-  const [sources, profile] = await Promise.all([getAboutSections(), getProfile()]);
+  const [sources, profile, posts] = await Promise.all([getAboutSections(), getProfile(), getPosts().catch(() => [])]);
+  const writing = selectWriting(posts.flatMap((post) =>
+    localizePost(post, overlays.posts.get(post.id), locale) ?? []
+  ), locale);
   const sections = localizeAbout(sources, overlays.about, locale);
 
   if (!sections) {
@@ -90,7 +95,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
   };
 
   return (
-    <div className="container py-16 animate-fade-in">
+    <div className="container resume py-10 md:py-16">
       <StructuredData data={jsonLd} />
       <div className="max-w-3xl">
         {/* Page Header */}
@@ -108,24 +113,20 @@ export default async function AboutPage({ params }: { params: LangParams }) {
           )}
         </div>
 
-        <div className="space-y-4 text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary mb-8 max-w-2xl">
-          {dict.about.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm mb-12">
+        <p className="text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary mb-5 max-w-2xl">{dict.about.intro}</p>
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm mb-8 print:hidden">
+          <a href={`/${locale}/contact`} className="editorial-link">{dict.home.getInTouch}</a>
           <a href={`/${locale}/blog`} className="text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/30">{dict.about.readWriting}</a>
           <a href={`/${locale}/projects`} className="text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/30">{dict.about.viewPhotography}</a>
         </div>
 
-        <div className="h-px bg-border dark:bg-border-dark mb-16" />
+        <div className="h-px bg-border dark:bg-border-dark mb-8" />
 
         {/* Experience Section */}
         <SectionGate show={experiences.length > 0}>
-          <section className="mb-16">
+          <section id="experience" className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <p className="section-label">{dict.about.experience}</p>
+              <h2 className="section-label">{dict.about.experience}</h2>
               <AuthGate>
                 <AddAboutButton type="experience" nextSortOrder={experiences.length} />
               </AuthGate>
@@ -133,6 +134,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
             <div className="space-y-0 divide-y divide-border dark:divide-border-dark">
               {experiences.map((exp) => {
                 const content = exp.content as { bullets?: string[]; location?: string; logo_url?: string };
+                const article = writing.find((item) => item.company === exp.source.title);
                 const period = [exp.date_start, exp.date_end ?? dict.about.present].filter(Boolean).join(' – ');
                 return (
                   <div key={exp.source.id} className="py-8 first:pt-0 last:pb-0">
@@ -190,6 +192,9 @@ export default async function AboutPage({ params }: { params: LangParams }) {
                         ))}
                       </ul>
                     )}
+                    {article && <a className="inline-block mt-4 text-sm editorial-link print:hidden" href={`/${locale}/blog/${article.slug}`}>
+                      {article.title} <span aria-hidden="true">→</span>
+                    </a>}
                   </div>
                 );
               })}
@@ -203,7 +208,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
         <SectionGate show={educations.length > 0}>
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <p className="section-label">{dict.about.education}</p>
+              <h2 className="section-label">{dict.about.education}</h2>
               <AuthGate>
                 <AddAboutButton type="education" nextSortOrder={educations.length} />
               </AuthGate>
@@ -268,7 +273,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
         <SectionGate show={publications.length > 0}>
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <p className="section-label">{dict.about.publications}</p>
+              <h2 className="section-label">{dict.about.publications}</h2>
               <AuthGate>
                 <AddAboutButton type="publication" nextSortOrder={publications.length} />
               </AuthGate>
@@ -325,7 +330,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
         <SectionGate show={achievements.length > 0}>
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <p className="section-label">{dict.about.achievements}</p>
+              <h2 className="section-label">{dict.about.achievements}</h2>
               <AuthGate>
                 <AddAboutButton type="achievement" nextSortOrder={achievements.length} />
               </AuthGate>
@@ -360,7 +365,7 @@ export default async function AboutPage({ params }: { params: LangParams }) {
         <SectionGate show={skillGroups.length > 0}>
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <p className="section-label">{dict.about.skills}</p>
+              <h2 className="section-label">{dict.about.skills}</h2>
               <AuthGate>
                 <AddAboutButton type="skill_group" nextSortOrder={skillGroups.length} />
               </AuthGate>

@@ -3,7 +3,7 @@ import ClientLayout from '@/components/providers/ClientLayout';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { getProfile } from '@/lib/db/profile';
-import { SITE_URL, createPersonStructuredData } from '@/lib/seo';
+import { SITE_URL, createPersonStructuredData, socialImage } from '@/lib/seo';
 import StructuredData from '@/components/StructuredData';
 import { htmlLang, ogLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: { params: LangParams }): Prom
       title,
       description,
       siteName: dict.siteName,
-      images: [{ url: '/images/profile.jpg', width: 512, height: 512, alt: dict.siteName }],
+      images: [{ url: socialImage(locale), width: 1200, height: 627, alt: dict.siteName }],
       locale: ogLocale[locale],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/profile.jpg'],
+      images: [socialImage(locale)],
     },
   };
 }
@@ -55,7 +55,7 @@ export default async function RootLayout({ children, params }: { children: React
       <body className="min-h-screen flex flex-col">
         <ClientLayout>
           <Header locale={locale} labels={dict.nav} />
-          <main className="flex-1 container py-8">{children}</main>
+          <main className="flex-1">{children}</main>
           <Footer />
         </ClientLayout>
         <StructuredData data={jsonLd} />

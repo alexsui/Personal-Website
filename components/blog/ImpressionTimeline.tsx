@@ -2,10 +2,12 @@
 
 import { useId, useState, type ReactNode } from 'react';
 import type { Locale } from '@/lib/i18n/config';
+import FigureNote from './FigureNote';
 import ProductVisit, { type VisitStep } from './ProductVisit';
 import styles from './ImpressionTimeline.module.css';
 
 const copy: Record<Locale, {
+  title: string;
   events: [string, string, string];
   cutoffGroup: string;
   marker: string;
@@ -14,19 +16,21 @@ const copy: Record<Locale, {
   exposure: ReactNode;
 }> = {
   zh: {
-    events: ['模型打分', '點進商品 A', '再次曝光'],
+    title: '同一張明信片曝光兩次，模型評分幾次？',
+    events: ['模型評分', '點進商品 A', '再次曝光'],
     cutoffGroup: '特徵截止點',
     marker: '截止點',
     order: '事件順序',
-    score: <>第一次打分時，使用者還沒點進 A。訓練這筆樣本時，應<strong>排除這次瀏覽</strong>。</>,
-    exposure: <>以再次曝光為截止點，樣本就會<strong>納入打分之後的瀏覽</strong>，造成資料洩漏。</>,
+    score: <>模型只評分一次，當時使用者還沒點進 A。訓練這筆樣本時，應<strong>排除這次瀏覽</strong>。</>,
+    exposure: <>以再次曝光為截止點，樣本就會<strong>納入評分之後的瀏覽紀錄</strong>，造成資料洩漏。</>,
   },
   en: {
+    title: 'The same postcard appeared twice. How often did the model score it?',
     events: ['Model scores', 'Opens product A', 'Shown again'],
     cutoffGroup: 'Feature cutoff',
     marker: 'Cutoff',
     order: 'Order of events',
-    score: <>When the model first scores the list, the user hasn’t opened A yet. This training sample should <strong>exclude that view</strong>.</>,
+    score: <>The model scores the list once, before the user opens A. This training sample should <strong>exclude that view</strong>.</>,
     exposure: <>With the repeat impression as the cutoff, the sample <strong>includes a view that happened after scoring</strong>, causing data leakage.</>,
   },
 };
@@ -40,7 +44,8 @@ export default function ImpressionTimeline({ anchor, locale }: { anchor: boolean
   const text = copy[locale];
 
   return (
-    <figure id={anchor ? 'impression-timeline' : undefined} className={styles.figure} data-cutoff={cutoff}>
+    <figure id={anchor ? 'impression-timeline' : undefined} className={`editorial-figure ${styles.figure}`} data-cutoff={cutoff} aria-label={text.title}>
+      <p className="figure-title mb-5">{text.title}</p>
       <ProductVisit step={visitStep} onStep={setVisitStep} locale={locale} />
       <fieldset aria-label={text.cutoffGroup}>
         <div className={styles.plot}>
@@ -75,9 +80,9 @@ export default function ImpressionTimeline({ anchor, locale }: { anchor: boolean
           </ol>
         </div>
       </fieldset>
-      <figcaption aria-live="polite" aria-atomic="true">
-        {cutoff === 'score' ? text.score : text.exposure}
-      </figcaption>
+      <FigureNote>
+        <span aria-live="polite" aria-atomic="true">{cutoff === 'score' ? text.score : text.exposure}</span>
+      </FigureNote>
     </figure>
   );
 }

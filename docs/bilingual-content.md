@@ -84,8 +84,8 @@ snapshots.
 
 ## Routing
 
-- `/` redirects (307) to `/zh` or `/en`, using the `lang` cookie set by the language switch, then
-  `Accept-Language`, then English.
+- `/` redirects permanently (308) to `/en`. Use `/zh` for a direct Traditional Chinese link.
+  The language switch keeps the current route, supported filters and section anchor.
 - Old URLs redirect permanently (308) with their query string. `/blog/<slug>` goes to `/zh/blog/<slug>`
   (every pre-bilingual article was Chinese). `/about`, `/blog`, `/projects`, `/projects/<slug>` and
   `/contact` go to `/en/...`.

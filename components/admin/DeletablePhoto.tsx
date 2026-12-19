@@ -8,12 +8,11 @@ import { deletePhotoAction } from '@/app/actions/photos';
 type Props = {
   id: string;
   url: string;
-  storagePath: string;
   alt: string;
   collectionSlug?: string;
 };
 
-export default function DeletablePhoto({ id, url, storagePath, alt, collectionSlug }: Props) {
+export default function DeletablePhoto({ id, url, alt, collectionSlug }: Props) {
   const { data: session } = useSession();
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
@@ -22,7 +21,7 @@ export default function DeletablePhoto({ id, url, storagePath, alt, collectionSl
     if (!confirm('Delete this photo? This cannot be undone.')) return;
     setDeleting(true);
     try {
-      await deletePhotoAction(id, storagePath, collectionSlug);
+      await deletePhotoAction(id, collectionSlug);
       setDeleted(true);
     } catch {
       setDeleting(false);

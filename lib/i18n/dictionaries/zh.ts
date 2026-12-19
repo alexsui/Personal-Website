@@ -22,7 +22,7 @@ const zh: Dictionary = {
     unavailableTitle: '目前沒有中文版',
   },
   nav: {
-    about: '關於',
+    about: '經歷',
     gallery: '攝影',
     blog: '文章',
     contact: '聯絡',
@@ -32,12 +32,14 @@ const zh: Dictionary = {
   },
   home: {
     greeting: '杜得人',
-    aboutMe: '關於我',
+    aboutMe: '看工作經歷',
+    intro: '我在 momo 做廣告推薦的候選召回與排序。之前在 Tenfold AI，我主導法律 AI Agent 的開發，協助公司取得第一批付費客戶。',
     getInTouch: '聯絡我',
     highlights: '重點經歷',
-    latestPosts: '最新文章',
+    readArticle: (title) => `閱讀〈${title}〉`,
+    selectedWriting: '工作筆記選讀',
     viewAll: '查看全部',
-    photography: '攝影',
+    photography: '工作之外 · 攝影',
     viewGallery: '查看攝影作品',
     featuredAlt: '夕陽下橫跨淡水河的橋，前景停著一艘船',
     featuredTitle: '淡水的傍晚',
@@ -46,10 +48,7 @@ const zh: Dictionary = {
   },
   about: {
     heading: '關於我',
-    intro: [
-      '我目前在 momo 擔任機器學習工程師，負責廣告推薦系統的候選召回與排序。先前研究過跨領域序列推薦的公平性，成果發表於 IEEE TKDE。',
-      '之前在 Tenfold AI，我負責法律研究與文件審查 AI Agent 的開發與上線，做過 RAG、多輪對話和 LLM 評估。我會在這裡寫下實作過程中的選擇與心得。',
-    ],
+    intro: '我從推薦系統公平性的研究出發，後來在 Tenfold AI 開發法律研究與文件審查工具。現在我在 momo 做廣告推薦，從訓練資料、候選召回到線上排序，追查模型的改動如何影響使用者和廣告主。',
     readWriting: '閱讀我的文章',
     viewPhotography: '看看我的攝影作品',
     experience: '工作經歷',
@@ -62,6 +61,10 @@ const zh: Dictionary = {
   },
   blog: {
     heading: '文章',
+    contents: '文章目錄',
+    readingTime: (minutes: number) => '約 ' + minutes + ' 分鐘讀完',
+    more: '延伸閱讀',
+    contact: '聯絡我',
     intro: '關於推薦系統與 AI Agent 的筆記。',
     categories: '文章分類',
     all: '全部',
@@ -82,6 +85,7 @@ const zh: Dictionary = {
     noAlbums: '還沒有相簿。',
     noMoments: '還沒有分享的有趣瞬間。',
     back: '返回攝影作品',
+    photoAlt: (title, index, total) => `${title}，第 ${index} 張，共 ${total} 張`,
     photos: (count) => `${count} 張照片`,
   },
   contact: {

@@ -1,3 +1,4 @@
+import { photoAlt } from '@/lib/i18n/photo-alt';
 import { getCollections } from '@/lib/db/collections';
 import { getPhotosByCollection, getMomentPhotos, getPhotoUrl } from '@/lib/db/photos';
 import GalleryTabs from '@/components/ui/GalleryTabs';
@@ -42,7 +43,7 @@ export default async function GalleryPage({ params }: { params: LangParams }) {
   const collections = await Promise.all(
     localized.map(async (c) => {
       const photos = await getPhotosByCollection(c.source.id);
-      const coverPhoto = photos[0];
+      const coverPhoto = photos.find((photo) => photo.id === c.source.cover_photo_id) ?? photos[0];
       return {
         slug: c.source.slug,
         title: c.title,
@@ -57,10 +58,10 @@ export default async function GalleryPage({ params }: { params: LangParams }) {
     })
   );
 
-  const moments = dbMoments.map((p) => ({
+  const moments = dbMoments.map((p, index) => ({
+    alt: photoAlt(p.id, locale, `${dict.gallery.momentAlt} ${index + 1}`),
     id: p.id,
     url: getPhotoUrl(p),
-    storagePath: p.storage_path,
   }));
 
   return (
@@ -84,7 +85,6 @@ export default async function GalleryPage({ params }: { params: LangParams }) {
         labels={{
           albums: dict.gallery.albums,
           moments: dict.gallery.moments,
-          momentAlt: dict.gallery.momentAlt,
           noAlbums: dict.gallery.noAlbums,
           noMoments: dict.gallery.noMoments,
         }}

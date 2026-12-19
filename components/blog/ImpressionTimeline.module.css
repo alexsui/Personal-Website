@@ -73,6 +73,4 @@
 .choice input:focus-visible + .point { outline: 2px solid var(--ink); outline-offset: 3px; }
 .middle { color: var(--ink-secondary); }
 .tick { width: 1px; height: 1rem; background: var(--ink-muted); transform: scaleY(0.55); }
-.figure figcaption { margin-top: 1.1rem; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.65; }
-.figure figcaption strong { color: var(--ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .marker { transition: none; } }

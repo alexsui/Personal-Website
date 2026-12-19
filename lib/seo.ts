@@ -43,6 +43,12 @@ export function pageTitle(base: string, suffix = 'Samuel Toh') {
   return `${base} · ${suffix}`;
 }
 
+export type SocialCard = 'home' | 'ranking' | 'review';
+
+export function socialImage(locale: Locale, card: SocialCard = 'home') {
+  return `${SITE_URL}/images/social/${card}-${locale}.png`;
+}
+
 export function createPageMetadata({
   locale,
   title,
@@ -50,7 +56,8 @@ export function createPageMetadata({
   path,
   available,
   siteName,
-  image = '/images/profile.jpg',
+  image,
+  card,
   article,
   absoluteTitle = false,
 }: {
@@ -63,12 +70,15 @@ export function createPageMetadata({
   available: readonly Locale[];
   siteName: string;
   image?: string;
+  card?: SocialCard;
   article?: { publishedTime: string; modifiedTime: string };
   absoluteTitle?: boolean;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : pageTitle(title);
   const url = localeUrl(locale, path);
-  const images = [{ url: image, alt: title }];
+  const images = image
+    ? [{ url: image, alt: title }]
+    : [{ url: socialImage(locale, card), width: 1200, height: 627, alt: card ? title : siteName }];
   const languages = languageAlternates(path, available);
 
   return {

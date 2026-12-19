@@ -14,7 +14,7 @@ const copy = {
     list: '推薦列表',
     open: (name: string) => '點開' + name,
     status: ['推薦列表。', '商品 A 詳情。', '返回原列表。'],
-    log: (shown: React.ReactNode) => <>列表打分 1 次 <span aria-hidden="true">·</span> 商品 A 曝光 {shown} 次</>,
+    log: (shown: React.ReactNode) => <>模型評分 1 次 <span aria-hidden="true">·</span> 商品 A 曝光 {shown} 次</>,
     pause: '暫停',
     resume: '繼續播放',
     play: '播放示意',

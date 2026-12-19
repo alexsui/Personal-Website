@@ -28,30 +28,32 @@ export default function Header({ locale, labels }: { locale: Locale; labels: Lab
 
   const navLinks = [
     { href: `${home}/about`, label: labels.about },
-    { href: `${home}/projects`, label: labels.gallery },
     { href: `${home}/blog`, label: labels.blog },
+    { href: `${home}/projects`, label: labels.gallery },
     { href: `${home}/contact`, label: labels.contact },
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/80 dark:bg-surface-dark/80 backdrop-blur-lg">
-      <div className="container flex items-center justify-between h-16">
+    <header onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false); }} className="sticky top-0 z-50 bg-surface/80 dark:bg-surface-dark/80 backdrop-blur-lg">
+      <div className="container flex items-center justify-between h-14 md:h-16">
         {/* Logo */}
         <Link
           href={home}
+          onClick={() => setMenuOpen(false)}
           lang="en"
-          className="font-display text-2xl font-medium text-ink dark:text-ink-dark hover:opacity-70 transition-opacity"
+          className="whitespace-nowrap font-display text-xl md:text-2xl font-medium text-ink dark:text-ink-dark hover:opacity-70 transition-opacity"
         >
           Samuel Toh
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="flex items-center gap-4 sm:gap-6">
-          <nav className="hidden sm:flex items-center gap-1">
+        <div className="flex items-center gap-1 min-[380px]:gap-3 md:gap-5">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
                 className={`px-3 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 ${
                   isActive(link.href)
                     ? 'text-ink dark:text-ink-dark'
@@ -64,7 +66,7 @@ export default function Header({ locale, labels }: { locale: Locale; labels: Lab
           </nav>
 
           {/* Thin divider */}
-          <div className="hidden sm:block w-px h-5 bg-border dark:bg-border-dark" />
+          <div className="hidden md:block w-px h-5 bg-border dark:bg-border-dark" />
 
           <LanguageSwitch locale={locale} label={labels.language} />
 
@@ -73,7 +75,7 @@ export default function Header({ locale, labels }: { locale: Locale; labels: Lab
           {/* Hamburger button — mobile only */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="sm:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+            className="md:hidden flex flex-col justify-center items-center w-10 h-11 gap-1.5"
             aria-label={labels.menu}
             aria-expanded={menuOpen}
           >
@@ -93,12 +95,13 @@ export default function Header({ locale, labels }: { locale: Locale; labels: Lab
 
       {/* Mobile menu */}
       {menuOpen && (
-        <nav className="sm:hidden border-t border-border dark:border-border-dark">
+        <nav className="md:hidden border-t border-border dark:border-border-dark">
           <div className="container py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`px-3 py-2.5 text-sm font-medium tracking-wide rounded-lg transition-all duration-200 ${
                   isActive(link.href)

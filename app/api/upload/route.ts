@@ -1,48 +1,49 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
-import { uploadFile, StorageBucket } from '@/lib/storage';
+import { uploadFile } from '@/lib/storage';
+import { isUploadTarget, maxBatchBytes, maxFiles, maxImageBytes } from '@/lib/upload-image';
+
+const bodyLimit = maxBatchBytes + 64 * 1024; // allow multipart boundaries and headers
+const tooLarge = () => NextResponse.json({ error: 'Upload too large' }, { status: 413 });
+const invalid = () => NextResponse.json({ error: 'Invalid upload' }, { status: 400 });
 
 export async function POST(request: NextRequest) {
-  const session = await getSession();
-  if (!session) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  if (!(await getSession())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const type = request.headers.get('content-type') ?? '';
+  if (!request.body || !/^multipart\/form-data;/i.test(type)) return invalid();
+  if (Number(request.headers.get('content-length')) > bodyLimit) return tooLarge();
+
+  // Bound chunked requests too, before multipart parsing can buffer an unbounded body.
+  let received = 0;
+  const limited = request.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      received += chunk.byteLength;
+      if (received > bodyLimit) throw new Error('Upload too large');
+      controller.enqueue(chunk);
+    },
+  }));
+  let data: FormData;
+  try {
+    data = await new Response(limited, { headers: { 'content-type': type } }).formData();
+  } catch {
+    return received > bodyLimit ? tooLarge() : invalid();
   }
+  const bucket = data.get('bucket');
+  const prefix = data.get('path') ?? '';
+  const files = data.getAll('files');
+  if (typeof prefix !== 'string' || !isUploadTarget(bucket, prefix) ||
+      !files.length || !files.every((value): value is File => value instanceof File)) return invalid();
+  if (files.length > maxFiles || files.some((file) => file.size > maxImageBytes) ||
+      files.reduce((total, file) => total + file.size, 0) > maxBatchBytes) return tooLarge();
 
-  const formData = await request.formData();
-  const bucket = formData.get('bucket') as StorageBucket;
-  const pathPrefix = formData.get('path') as string;
-  const files = formData.getAll('files') as File[];
-
-  if (!bucket || !files.length) {
-    return NextResponse.json(
-      { error: 'Missing bucket or files' },
-      { status: 400 }
-    );
-  }
-
-  const validBuckets: StorageBucket[] = ['gallery', 'covers', 'profile'];
-  if (!validBuckets.includes(bucket)) {
-    return NextResponse.json({ error: 'Invalid bucket' }, { status: 400 });
-  }
-
-  const results: Array<{ filename: string; url: string; storagePath: string }> = [];
-  const errors: Array<{ filename: string; error: string }> = [];
-
+  const results = [];
+  const errors = [];
   for (const file of files) {
     try {
-      const storagePath = pathPrefix
-        ? `${pathPrefix}/${file.name}`
-        : file.name;
-
-      const url = await uploadFile(bucket, storagePath, file);
-      results.push({ filename: file.name, url, storagePath });
-    } catch (err) {
-      errors.push({
-        filename: file.name,
-        error: err instanceof Error ? err.message : 'Upload failed',
-      });
+      results.push({ filename: file.name, ...await uploadFile(bucket, prefix, file) });
+    } catch {
+      errors.push({ filename: file.name, error: 'Upload failed. Check image format and size.' });
     }
   }
-
   return NextResponse.json({ results, errors });
 }

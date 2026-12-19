@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
-import { formatDate } from '@/lib/i18n/format';
-import type { LocalizedPost } from '@/lib/i18n/translations';
+import type { LocalizedProfile } from '@/lib/i18n/translations';
+import type { selectWriting } from '@/lib/portfolio';
 
 type CollectionPreview = {
   slug: string;
@@ -14,7 +14,8 @@ type CollectionPreview = {
 };
 
 type Props = {
-  posts: LocalizedPost[];
+  posts: ReturnType<typeof selectWriting>;
+  highlights: LocalizedProfile['highlights'];
   collections: CollectionPreview[];
   featuredPhoto?: {
     src: string;
@@ -27,108 +28,80 @@ type Props = {
   dict: Dictionary;
 };
 
-export default function PreviewList({ posts, collections, featuredPhoto, locale, dict }: Props) {
+export default function PreviewList({ posts, highlights, collections, featuredPhoto, locale, dict }: Props) {
   const home = `/${locale}`;
   return (
-    <div className="space-y-20">
-      {/* Latest Posts */}
+    <div className="container pb-12">
       {posts.length > 0 && (
-        <div>
-          <div className="flex items-center justify-between mb-8">
-            <p className="section-label">{dict.home.latestPosts}</p>
-            <Link
-              href={`${home}/blog`}
-              className="text-sm font-medium text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors"
-            >
-              {dict.home.viewAll}
-            </Link>
+        <section aria-labelledby="writing">
+          <div className="flex items-center justify-between border-t border-border dark:border-border-dark pt-3 md:pt-5">
+            <h2 id="writing" className="section-label !text-accent dark:!text-accent-dark">{dict.home.selectedWriting}</h2>
+            <Link href={`${home}/blog`} className="editorial-link text-sm py-3">{dict.home.viewAll} <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="space-y-0 divide-y divide-border dark:divide-border-dark">
-            {posts.map((p) => (
-              <Link key={p.source.slug} href={`${home}/blog/${p.source.slug}`} className="group block py-6 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
-                  <h3 className="font-display text-3xl font-medium text-ink dark:text-ink-dark group-hover:opacity-60 transition-opacity">
-                    {p.title}
-                  </h3>
-                  <time dateTime={p.source.date} className="text-xs font-medium uppercase tracking-label text-ink-muted whitespace-nowrap">
-                    {formatDate(p.source.date, locale, 'month')}
-                  </time>
-                </div>
-                <p className="text-sm text-ink-secondary dark:text-ink-dark-secondary leading-relaxed line-clamp-2">
-                  {p.summary}
+          <div className="grid md:grid-cols-2 md:gap-12 lg:gap-16 divide-y md:divide-y-0 divide-border dark:divide-border-dark">
+            {posts.map((post) => (
+              <Link key={post.slug} href={`${home}/blog/${post.slug}`}
+                className="group block py-5 first:pt-1 md:py-5 md:first:pt-5">
+                <h3 className="writing-title font-display font-medium text-2xl lg:text-3xl text-balance group-hover:underline underline-offset-4 decoration-1">
+                  {post.question ?? post.title}
+                </h3>
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
+                  {post.lead ?? post.summary}
                 </p>
+                {post.question && (
+                  <p className="mt-3 text-sm leading-relaxed text-accent dark:text-accent-dark text-balance">
+                    {dict.home.readArticle(post.title)} <span aria-hidden="true">→</span>
+                  </p>
+                )}
               </Link>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Gallery Preview */}
+      {highlights.length > 0 && (
+        <details className="highlights border-t border-border dark:border-border-dark">
+          <summary className="cursor-pointer py-4 text-sm font-medium">{dict.home.highlights}</summary>
+          <ul className="space-y-2.5 list-disc pl-5 pb-6 text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
+            {highlights.map(({text, url, label}) => {
+              const start = label ? text.indexOf(label) : -1;
+              return <li key={text}>{!url ? text : label && start >= 0 ? (
+                <>{text.slice(0, start)}<a className="editorial-link" href={url} target="_blank" rel="noopener noreferrer">{label}</a>{text.slice(start + label.length)}</>
+              ) : <a className="editorial-link" href={url} target="_blank" rel="noopener noreferrer">{text}</a>}</li>;
+            })}
+          </ul>
+        </details>
+      )}
+
       {(featuredPhoto || collections.length > 0) && (
-        <>
-          {posts.length > 0 && (
-            <div className="h-px bg-border dark:bg-border-dark" />
-          )}
-          <section aria-label={dict.home.photography} id="photography" className="scroll-mt-24">
-            <div className="flex items-center justify-between mb-8">
-              <p className="section-label">{dict.home.photography}</p>
-              <Link
-                href={`${home}/projects`}
-                className="text-sm font-medium text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors"
-              >
-                {dict.home.viewGallery}
-              </Link>
+        <section id="photography" aria-labelledby="photography-label" className="border-t border-border dark:border-border-dark pt-5 md:pt-8">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-12 lg:gap-16">
+            <div className="flex items-center gap-5">
+              {featuredPhoto && <Link href={featuredPhoto.href} className="shrink-0">
+                <Image src={featuredPhoto.src} alt={featuredPhoto.alt} width={2080} height={3120}
+                  sizes="(min-width: 768px) 140px, 76px" className="w-[76px] md:w-[140px] h-auto rounded-md" />
+              </Link>}
+              <div>
+                <h2 id="photography-label" className="section-label">{dict.home.photography}</h2>
+                {featuredPhoto && <h3 className="font-display text-xl md:text-2xl mt-2">
+                  <Link href={featuredPhoto.href} className="hover:underline underline-offset-4">{featuredPhoto.title} <span aria-hidden="true">↗</span></Link>
+                </h3>}
+                <Link href={`${home}/projects`} className="editorial-link inline-block text-sm py-3">{dict.home.viewGallery}</Link>
+              </div>
             </div>
-            {featuredPhoto && (
-              <figure className="grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-8 md:gap-16 items-center mb-12">
-                <Link href={featuredPhoto.href} className="block w-full max-w-sm mx-auto md:mx-0 rounded-xl overflow-hidden focus-ring">
-                  <Image
-                    src={featuredPhoto.src}
-                    alt={featuredPhoto.alt}
-                    width={2080}
-                    height={3120}
-                    sizes="(min-width: 768px) 384px, (min-width: 432px) 384px, calc(100vw - 48px)"
-                    className="w-full h-auto"
-                  />
-                </Link>
-                <figcaption className="max-w-sm">
-                  <p className="section-label mb-4">{featuredPhoto.location}</p>
-                  <h3 className="font-display text-3xl sm:text-4xl font-medium leading-snug text-ink dark:text-ink-dark mb-4">{featuredPhoto.title}</h3>
-                  <Link href={featuredPhoto.href} className="inline-flex items-center gap-2 text-sm text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/30">
-                    {dict.home.featuredLink} <span aria-hidden="true">→</span>
-                  </Link>
-                </figcaption>
-              </figure>
-            )}
-            <div className={`grid grid-cols-1 sm:grid-cols-2 gap-x-10 ${featuredPhoto ? 'border-t border-border dark:border-border-dark pt-6' : ''}`}>
+            <div className="grid grid-cols-2 md:grid-cols-1 gap-4 self-center">
               {collections.map((c) => (
-                <Link
-                  key={c.slug}
-                  href={`${home}/projects/${c.slug}`}
-                  className="group flex items-center gap-4 py-4"
-                >
-                  <div className="overflow-hidden rounded-lg shrink-0">
-                    <Image
-                      src={c.coverUrl}
-                      alt={c.title}
-                      width={200}
-                      height={200}
-                      className="w-16 h-16 object-cover group-hover:opacity-80 transition-opacity duration-300"
-                    />
-                  </div>
+                <Link key={c.slug} href={`${home}/projects/${c.slug}`} className="group flex flex-wrap items-center gap-3">
+                  <Image src={c.coverUrl} alt="" width={64} height={64} sizes="64px" className="w-16 h-16 object-cover rounded-md" />
                   <div>
-                    <h3 className="font-display text-2xl font-medium text-ink dark:text-ink-dark group-hover:opacity-60 transition-opacity">
-                      {c.title}
-                    </h3>
-                    <p className="text-xs font-medium uppercase tracking-label text-ink-muted mt-1">
-                      {c.location} · {dict.gallery.photos(c.photoCount)}
-                    </p>
+                    <h3 className="font-display text-xl group-hover:underline underline-offset-4">{c.title}</h3>
+                    <p className="text-xs text-ink-muted mt-1">{c.location} · {dict.gallery.photos(c.photoCount)}</p>
                   </div>
                 </Link>
               ))}
             </div>
-          </section>
-        </>
+          </div>
+        </section>
       )}
     </div>
   );

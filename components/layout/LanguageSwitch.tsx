@@ -34,12 +34,12 @@ export default function LanguageSwitch({ locale, label }: { locale: Locale; labe
   }, [pathname, refresh]);
 
   return (
-    <div role="group" aria-label={label} className="flex items-center text-sm font-medium">
+    <div role="group" aria-label={label} className="flex items-center shrink-0 text-sm font-medium">
       {options.map((option, index) => (
         <span key={option.locale} className="flex items-center">
           {index > 0 && <span aria-hidden="true" className="px-1 text-ink-muted/60">/</span>}
           {option.locale === locale ? (
-            <span aria-current="true" lang={option.lang} title={option.name} className="px-1.5 py-1 text-ink dark:text-ink-dark">
+            <span aria-current="true" lang={option.lang} title={option.name} className="px-1 min-[380px]:px-1.5 py-3 text-ink dark:text-ink-dark">
               {option.text}
             </span>
           ) : (
@@ -54,7 +54,7 @@ export default function LanguageSwitch({ locale, label }: { locale: Locale; labe
               onFocus={refresh}
               onPointerDown={refresh}
               onContextMenu={refresh}
-              className="px-1.5 py-1 rounded text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              className="px-1 min-[380px]:px-1.5 py-3 rounded text-ink-muted hover:text-ink dark:hover:text-ink-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               {option.text}
             </a>
