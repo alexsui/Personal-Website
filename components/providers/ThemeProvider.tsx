@@ -12,10 +12,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     // Get theme from localStorage or default to light
     const savedTheme = localStorage.getItem('theme') as Theme | null;
     if (savedTheme) {

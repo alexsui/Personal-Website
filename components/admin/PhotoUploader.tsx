@@ -201,7 +201,6 @@ export default function PhotoUploader({ collectionId, storagePath }: Props) {
               className="relative aspect-square rounded-lg overflow-hidden group"
             >
               {/* Thumbnail — always show local preview */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.status === 'done' && item.url ? item.url : item.preview}
                 alt={item.file.name}

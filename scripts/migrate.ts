@@ -29,6 +29,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const ROOT = path.resolve(__dirname, '..');
 
 /* ---------- helpers ---------- */
+function errorMessage(error: unknown): string {
+  if (error && typeof error === 'object' && 'message' in error) return String(error.message ?? error);
+  return String(error);
+}
+
 function contentType(filename: string): string {
   const ext = path.extname(filename).toLowerCase();
   const map: Record<string, string> = {
@@ -78,8 +83,8 @@ async function migratePosts() {
 
       if (error) throw error;
       console.log(`  [ok] post "${slug}"`);
-    } catch (err: any) {
-      console.error(`  [err] post "${slug}": ${err.message ?? err}`);
+    } catch (err) {
+      console.error(`  [err] post "${slug}": ${errorMessage(err)}`);
     }
   }
 }
@@ -128,8 +133,8 @@ async function migrateCollections(): Promise<
       if (error) throw error;
       console.log(`  [ok] collection "${slug}" (id=${inserted.id})`);
       result.set(slug, { id: inserted.id, cover: fm.cover ?? null });
-    } catch (err: any) {
-      console.error(`  [err] collection "${slug}": ${err.message ?? err}`);
+    } catch (err) {
+      console.error(`  [err] collection "${slug}": ${errorMessage(err)}`);
     }
   }
 
@@ -207,9 +212,9 @@ async function migrateCollectionPhotos(
         } else if (!cover && i === 0) {
           coverPhotoId = photoId;
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error(
-          `  [err] photo "${storagePath}": ${err.message ?? err}`,
+          `  [err] photo "${storagePath}": ${errorMessage(err)}`,
         );
       }
     }
@@ -282,9 +287,9 @@ async function migrateMomentPhotos() {
       });
       if (insertErr) throw insertErr;
       console.log(`  [ok] moment "${storagePath}"`);
-    } catch (err: any) {
+    } catch (err) {
       console.error(
-        `  [err] moment "${storagePath}": ${err.message ?? err}`,
+        `  [err] moment "${storagePath}": ${errorMessage(err)}`,
       );
     }
   }
@@ -358,8 +363,8 @@ async function migrateProfile() {
 
     if (error) throw error;
     console.log('  [ok] profile inserted');
-  } catch (err: any) {
-    console.error(`  [err] profile: ${err.message ?? err}`);
+  } catch (err) {
+    console.error(`  [err] profile: ${errorMessage(err)}`);
   }
 }
 
@@ -384,7 +389,7 @@ async function migrateAboutSections() {
     date_start?: string | null;
     date_end?: string | null;
     url?: string | null;
-    content: Record<string, any>;
+    content: Record<string, unknown>;
     sort_order: number;
   }> = [];
 

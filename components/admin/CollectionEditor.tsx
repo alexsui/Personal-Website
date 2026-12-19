@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { generateSlug } from '@/lib/slug';
 import { createCollectionAction, updateCollectionAction, deleteCollectionAction } from '@/app/actions/collections';
 import { DbCollection } from '@/lib/db/types';
 import { newRecordPath } from '@/lib/i18n/paths';
