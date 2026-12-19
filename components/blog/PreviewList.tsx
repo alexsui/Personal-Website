@@ -1,3 +1,4 @@
+import ArticleTitle from '@/components/blog/ArticleTitle';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
@@ -43,7 +44,7 @@ export default function PreviewList({ posts, highlights, collections, featuredPh
               <Link key={post.slug} href={`${home}/blog/${post.slug}`}
                 className="group flex flex-col py-5 first:pt-1 md:py-5 md:first:pt-5">
                 <h3 className="writing-title font-display font-medium text-2xl lg:text-3xl text-balance group-hover:underline underline-offset-4 decoration-1">
-                  {post.title}
+                  <ArticleTitle title={post.title} />
                 </h3>
                 <p className="mt-2 text-sm md:text-base leading-relaxed text-ink-secondary dark:text-ink-dark-secondary">
                   {post.lead ?? post.summary}

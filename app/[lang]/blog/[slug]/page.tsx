@@ -1,3 +1,4 @@
+import ArticleTitle from '@/components/blog/ArticleTitle';
 import { getPosts, getPostBySlug, getAllPostSlugs } from '@/lib/db/posts';
 import { getPostCategory } from '@/lib/blog-categories';
 import { getSession } from '@/lib/auth';
@@ -154,8 +155,8 @@ export default async function PostPage({ params }: Props) {
             </span>
           </p>
           <div className="flex items-start gap-3">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-medium text-ink dark:text-ink-dark mb-5 leading-snug sm:leading-tight text-balance">
-              {view.title}
+            <h1 className="article-title text-3xl sm:text-4xl lg:text-5xl font-display font-medium text-ink dark:text-ink-dark mb-5 leading-snug sm:leading-tight text-balance">
+              <ArticleTitle title={view.title} />
             </h1>
             {post.draft && (
               <span lang="en" className="mt-2 text-xs font-medium uppercase tracking-wider bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">

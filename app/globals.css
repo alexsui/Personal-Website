@@ -282,6 +282,10 @@ h1, h2, h3, h4, h5, h6 {
 .home-portrait { width: 100%; aspect-ratio: 1; height: auto; }
 .editorial-link { @apply text-accent dark:text-accent-dark underline underline-offset-4 decoration-accent/30 hover:decoration-current; }
 :lang(zh-Hant).writing-title { line-height: 1.45; }
+:lang(zh-Hant).article-title:has(> span) { line-height: 1.3; }
+@media (max-width: 420px) {
+  :lang(zh-Hant).article-title:has(> span) { font-size: min(1.875rem, 7vw); }
+}
 [id] { scroll-margin-block-start: 5.5rem; }
 @media (min-width: 768px) {
   .home-intro { grid-template-columns: minmax(0, 1fr) 12rem; column-gap: 4rem; }
