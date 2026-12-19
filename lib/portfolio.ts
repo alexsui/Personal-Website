@@ -71,9 +71,9 @@ const sectionLabels: Record<string, Record<Locale, string[]>> = {
     zh: ['誰會用這份審查結果？', '長文件的成本與取捨'],
     en: ['Who would use the review?', 'The cost of reviewing long documents'],
   },
-  b43d57422fa9f9bf: {
-    zh: ['點開商品，再回到列表', '歷史行為該截到哪一刻？', '把點擊配對到曝光', '回頭看這次失誤'],
-    en: ['Opening a product and returning to the list', 'Where should the history stop?', 'Matching clicks to impressions', 'What I missed'],
+  '041a9fbd5221a3cb': {
+    zh: ['點開商品，再回到列表', '歷史行為該截到哪一刻？', '把點擊配對到曝光', '拿到資料集後，我會先看什麼？'],
+    en: ['Opening a product and returning to the list', 'Where should the history stop?', 'Matching clicks to impressions', 'What do I check first in a new dataset?'],
   },
   ad510f19e9e9c010: {
     zh: ['接入資料的六個步驟', '不同來源的 schema', '增量更新', '部署與排程', '下一個資料來源的檢查清單'],

@@ -24,18 +24,18 @@ const selections: Record<string, Selection> = {
   },
 
   // Impression data
-  b43d57422fa9f9bf: {
+  '041a9fbd5221a3cb': {
     marks: [{
       zh: '對曝光來說已經發生的事，對模型原本那次預測來說，卻是未來的資訊。',
       en: 'Something that had already happened by the time of the impression was still in the future when the model made its original prediction.',
     }],
     bold: [{
-      zh: '我把特徵的時間基準往模型打分當下對齊',
-      en: 'I aligned the features’ time reference with the moment the model scored',
+      zh: '只保留模型評分當下就能取得的瀏覽紀錄',
+      en: 'keep only the views available when the model scored the products',
     }],
     closing: {
-      zh: '這次從一筆曝光往回追，讓我更了解模型拿到的資料是怎麼形成的，也讓我開始更仔細地想，它到底會從這些資料裡學到什麼。',
-      en: 'Tracing back from a single impression this time helped me understand how the data a model receives is assembled, and made me think more carefully about what it will actually learn from that data.',
+      zh: '如果回到模型評分的那一刻，光靠當時拿得到的資料，我能算出這筆樣本裡的每個特徵嗎？',
+      en: 'If I went back to the moment the model made its prediction, could I compute every feature in the sample using only the data available then?',
     },
   },
 
@@ -52,7 +52,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Recommendation retrieval
-  '646e40f1fdf161c9': {
+  b29724290f71e9e8: {
     marks: [
       {
         zh: '最後選模型時，我仍會回到召回評估，看它能補回多少目標商品。',
@@ -65,16 +65,16 @@ const selections: Record<string, Selection> = {
     ],
     bold: [
       {
-        zh: '第一版上線後，實驗組的 CTR 卻明顯下降',
-        en: 'after the first version went live, CTR in the treatment group dropped noticeably',
+        zh: '讓更多版位能顯示廣告',
+        en: 'the new retrieval system could fill more of those slots',
       },
       {
         zh: '第一頁的實驗組 CTR 就比較低',
         en: 'the treatment group’s CTR was already lower on the first page',
       },
       {
-        zh: '調整後的方案通過了原先設定的驗收標準',
-        en: 'The adjusted setup passed the agreed acceptance criteria',
+        zh: '實驗組的每人平均廣告花費顯著高於對照組',
+        en: 'ad spend per user was significantly higher in the treatment group than in the control group',
       },
     ],
     closing: {
