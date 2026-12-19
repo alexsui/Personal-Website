@@ -6,14 +6,15 @@ import { getAboutSections } from '@/lib/db/about';
 import { getOverlays } from '@/lib/i18n/overlay-store';
 import { buildSitemap } from '@/lib/i18n/availability';
 
-export const revalidate = 60;
+// The published source can change after the translation files are deployed.
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, collections, profile, about] = await Promise.all([
-    getPosts().catch(() => []),
-    getCollections().catch(() => []),
-    getProfile().catch(() => null),
-    getAboutSections().catch(() => []),
+    getPosts(),
+    getCollections(),
+    getProfile(),
+    getAboutSections(),
   ]);
   return buildSitemap({ posts, collections, profile, about, overlays: getOverlays() });
 }
