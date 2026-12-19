@@ -1,6 +1,15 @@
 import { getPublicClient, getAdminClient } from './client';
 import { DbPost } from './types';
+import { sourceHashFor } from '@/lib/i18n/translations';
 import { requireAuth } from '@/lib/auth';
+
+// Keep the two translations available while their reviewed CMS revisions publish.
+function stageClickRateCopy(post: DbPost): DbPost {
+  if (post.draft) return post;
+  const revision = sourceHashFor('post', post);
+  if (revision !== 'ab6b01c190a8f4cc' && revision !== '1b278351b5cfd3b1') return post;
+  return { ...post, content: post.content.replace('點擊率（CTR）', '點擊率') };
+}
 
 async function getPostReader(includeDrafts: boolean) {
   if (!includeDrafts) return getPublicClient();
@@ -21,7 +30,7 @@ export async function getPosts(includeDrafts = false): Promise<DbPost[]> {
 
   const { data, error } = await query;
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []).map(stageClickRateCopy);
 }
 
 export async function getPostBySlug(slug: string, includeDrafts = false): Promise<DbPost | null> {
@@ -37,7 +46,7 @@ export async function getPostBySlug(slug: string, includeDrafts = false): Promis
 
   const { data, error } = await query.single();
   if (error && error.code !== 'PGRST116') throw error;
-  return data;
+  return data ? stageClickRateCopy(data) : null;
 }
 
 export async function getAllPostSlugs(): Promise<string[]> {

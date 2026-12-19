@@ -23,7 +23,7 @@ tags: ["machine-learning","recommendation system","reflection"]
 | 指標 | 實驗組相較於對照組 |
 | --- | ---: |
 | 曝光量 | 下降 |
-| 點擊率（CTR） | **相對提升約 6.75%** |
+| 點擊率 | **相對提升約 6.75%** |
 | 點擊數 | 增加 |
 | 平均每次點擊成本（CPC） | 下降 |
 | 總廣告花費（spending） | 大致持平 |

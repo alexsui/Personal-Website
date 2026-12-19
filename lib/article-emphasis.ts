@@ -40,7 +40,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Ad ranking and business metrics
-  'ab6b01c190a8f4cc': {
+  'dc70be0e0fb43b8c': {
     marks: [{
       zh: '新的排序與篩選方式，讓點擊單價較低的廣告更常被選出。',
       en: 'the new ranking and filtering selected ads with a lower cost per click more often.',
@@ -52,7 +52,7 @@ const selections: Record<string, Selection> = {
   },
 
   // Recommendation retrieval
-  '1b278351b5cfd3b1': {
+  'd0ecdeb6d7741e73': {
     marks: [
       {
         zh: '最後選模型時，我仍會回到召回評估，看它能補回多少目標商品。',

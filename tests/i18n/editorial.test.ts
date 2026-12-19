@@ -61,10 +61,10 @@ test('homepage distinguishes ranking and retrieval results and preserves profile
     assert.deepEqual(items.map(({ label, url }) => [label, url]), view.highlights.map(({ label, url }) => [label, url]));
     assert.deepEqual(items.filter(h => h.label !== 'momo'), view.highlights.filter(h => h.label !== 'momo'));
     const text = items.find(h => h.label === 'momo')?.text ?? '';
-    assert.doesNotMatch(text, /A\/B/);
+    assert.doesNotMatch(text, /A\/B|每人平均廣告花費|ad spend per user/i);
     assert.match(text, locale === 'zh'
-      ? /排序模型.*CTR.*6\.75%.*召回.*篩選.*每人平均廣告花費.*39%/
-      : /ranking model.*6\.75% lift in CTR.*retrieval and filtering.*39% lift in ad spend per user/);
+      ? /排序模型.*點擊率相對提升 6\.75%.*召回.*篩選.*商品頁廣告營收提升 39%/
+      : /ranking model.*6\.75% lift in CTR.*retrieval and filtering.*39% lift in product-page ad revenue/);
   }
   const updated = localizeProfile({ ...source, highlights: [{ label: 'momo', text: 'Updated work' }] }, overlay, 'en');
   assert.equal(selectHighlights(updated)[0].text, 'Updated work');

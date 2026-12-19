@@ -7,8 +7,8 @@ export const profileRevision = 'fe3fecddf439cd2f';
 
 // The ranking and retrieval gains came from separate experiments.
 const momoHighlight = {
-  zh: '在 momo 優化廣告排序模型，讓點擊率（CTR）相對提升 6.75%，並調整召回與篩選策略，讓每人平均廣告花費增加 39%。',
-  en: 'Improved momo’s ad ranking model for a 6.75% lift in CTR and refined retrieval and filtering for a 39% lift in ad spend per user.',
+  zh: '在 momo 優化廣告排序模型，讓點擊率相對提升 6.75%，並調整召回與篩選策略，讓商品頁廣告營收提升 39%。',
+  en: 'Improved momo’s ad ranking model for a 6.75% lift in CTR and refined retrieval and filtering for a 39% lift in product-page ad revenue.',
 };
 
 export function selectHighlights(view: LocalizedProfile | null) {
@@ -19,7 +19,7 @@ export function selectHighlights(view: LocalizedProfile | null) {
   );
 }
 
-const rankingRevision = 'ab6b01c190a8f4cc';
+const rankingRevision = 'dc70be0e0fb43b8c';
 const reviewRevision = 'e7af2eb1d47ae00a';
 
 const picks = [
@@ -29,7 +29,7 @@ const picks = [
     company: 'momo',
     card: 'ranking' as const,
     lead: {
-      zh: '我比較了新舊排序選出的廣告，發現新排序較常選到單次點擊成本較低的廣告。',
+      zh: '我比較了新舊模型推薦的廣告，發現新版更常選到點擊單價較低的廣告。',
       en: 'I compared the ads selected by the old and new rankings. The new ranking favored ads that cost less per click.',
     },
   },

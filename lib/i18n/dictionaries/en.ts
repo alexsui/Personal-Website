@@ -33,7 +33,7 @@ const en = {
   home: {
     greeting: 'Hi, I’m',
     aboutMe: 'Experience',
-    intro: 'I work on ad retrieval and ranking at momo. At Tenfold AI, I led the development of legal AI agents that helped us win our first paying customers.',
+    intro: 'I work on momo’s ad recommendation system. At Tenfold AI, I led the development of legal AI agents that helped us win our first paying customers.',
     getInTouch: 'Get in touch',
     highlights: 'Highlights',
     readArticle: 'Read article',
