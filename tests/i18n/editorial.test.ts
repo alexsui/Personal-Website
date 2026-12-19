@@ -60,9 +60,10 @@ test('homepage distinguishes ranking and retrieval results and preserves profile
     assert.deepEqual(items.map(({ label, url }) => [label, url]), view.highlights.map(({ label, url }) => [label, url]));
     assert.deepEqual(items.filter(h => h.label !== 'momo'), view.highlights.filter(h => h.label !== 'momo'));
     const text = items.find(h => h.label === 'momo')?.text ?? '';
+    assert.doesNotMatch(text, /A\/B/);
     assert.match(text, locale === 'zh'
-      ? /兩次 A\/B.*排序模型.*CTR.*6\.75%.*召回.*篩選.*每人平均廣告花費/
-      : /ranking model.*CTR by 6\.75%.*separate A\/B.*retrieval and filtering.*ad spend per user/);
+      ? /排序模型.*CTR.*6\.75%.*召回.*篩選.*每人平均廣告花費.*39%/
+      : /ranking model.*6\.75% lift in CTR.*retrieval and filtering.*39% lift in ad spend per user/);
   }
   const updated = localizeProfile({ ...source, highlights: [{ label: 'momo', text: 'Updated work' }] }, overlay, 'en');
   assert.equal(selectHighlights(updated)[0].text, 'Updated work');

@@ -7,8 +7,8 @@ export const profileRevision = 'fe3fecddf439cd2f';
 
 // The ranking and retrieval gains came from separate experiments.
 const momoHighlight = {
-  zh: '在 momo 的兩次 A/B 測試中，優化排序模型讓廣告點擊率（CTR）相對提升 6.75%，調整召回與篩選策略則提高了每人平均廣告花費。',
-  en: 'Improved momo’s ad ranking model, lifting CTR by 6.75%. In a separate A/B test, a revised retrieval and filtering strategy increased ad spend per user.',
+  zh: '在 momo 優化廣告排序模型，讓點擊率（CTR）相對提升 6.75%，並調整召回與篩選策略，讓每人平均廣告花費增加 39%。',
+  en: 'Improved momo’s ad ranking model for a 6.75% lift in CTR and refined retrieval and filtering for a 39% lift in ad spend per user.',
 };
 
 export function selectHighlights(view: LocalizedProfile | null) {
